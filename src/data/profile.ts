@@ -22,30 +22,30 @@ export const hero: Loc<{ h1: string; sublineLong: string; sublineShort: string }
   en: {
     h1: "Full-stack developer who starts from the business problem.",
     sublineLong:
-      "Systems analyst turned AI application builder. I spent 3 years in enterprise IT at Astra Graphia IT. In 2026 I built URSSET solo and worked on GameForge AI and VeriHire in teams, each with a live demo or a repo you can check.",
+      "Systems analyst turned AI & full-stack engineer. After 3 years in enterprise IT at Astra Graphia IT, I spent 2026 building evaluated AI systems (OpsPilot, Simpang, PO Agent), Web3 & full-stack products (URSSET, GameForge AI, VeriHire), and developer tools.",
     sublineShort:
-      "Systems analyst turned AI application builder. 3 years in enterprise IT, then URSSET (solo), GameForge AI and VeriHire (teams).",
+      "Systems analyst turned AI & full-stack engineer. 3 years in enterprise IT, then OpsPilot, Simpang, URSSET, GameForge AI, and VeriHire.",
   },
   id: {
     h1: "Full-stack developer yang memulai dari masalah bisnisnya.",
     sublineLong:
-      "Systems analyst yang beralih menjadi pembangun aplikasi AI. Saya bekerja 3 tahun di IT enterprise, yaitu di Astra Graphia IT. Pada 2026 saya membangun URSSET sendirian serta mengerjakan GameForge AI dan VeriHire dalam tim, masing-masing dengan demo live atau repo yang bisa Anda periksa.",
+      "Systems analyst yang beralih menjadi engineer AI & full-stack. Setelah 3 tahun di IT enterprise Astra Graphia IT, pada 2026 saya membangun sistem AI terevaluasi (OpsPilot, Simpang, PO Agent), produk Web3 & full-stack (URSSET, GameForge AI, VeriHire), dan alat developer.",
     sublineShort:
-      "Systems analyst yang beralih menjadi pembangun aplikasi AI. 3 tahun di IT enterprise, lalu URSSET (solo), GameForge AI dan VeriHire (tim).",
+      "Systems analyst yang beralih menjadi engineer AI & full-stack. 3 tahun di IT enterprise, lalu OpsPilot, Simpang, URSSET, GameForge AI, dan VeriHire.",
   },
 };
 
 export const proof: Loc<{ value: string; caption: string; href: string }[]> = {
   en: [
     { value: "3 years", caption: "Enterprise IT at Astra Graphia IT, 2018 to 2021", href: "#timeline" },
-    { value: "45 tests", caption: "7 contract types in URSSET (Foundry)", href: "/work/ursset" },
-    { value: "5 repos", caption: "Documented, each with a README and tests", href: "#projects" },
+    { value: "6 flagships", caption: "2026 AI systems, Web3 & full-stack builds", href: "#work" },
+    { value: "12 projects", caption: "Documented engineering repos & browser demos", href: "#projects" },
     { value: "10 certificates", caption: "Including AWS re/Start, Cisco Cybersecurity, KADA Phase 3", href: "#credentials" },
   ],
   id: [
     { value: "3 tahun", caption: "IT enterprise di Astra Graphia IT, 2018 sampai 2021", href: "#timeline" },
-    { value: "45 tes", caption: "7 jenis kontrak di URSSET (Foundry)", href: "/work/ursset" },
-    { value: "5 repo", caption: "Terdokumentasi, masing-masing dengan README dan tes", href: "#projects" },
+    { value: "6 karya utama", caption: "Sistem AI, Web3 & produk full-stack 2026", href: "#work" },
+    { value: "12 proyek", caption: "Repo engineering terdokumentasi & demo browser", href: "#projects" },
     { value: "10 sertifikat", caption: "Termasuk AWS re/Start, Cisco Cybersecurity, KADA Phase 3", href: "#credentials" },
   ],
 };
@@ -54,29 +54,29 @@ export const approach: Loc<{ n: string; title: string; text: string; chips: stri
   en: [
     {
       n: "01",
-      title: "Full-stack and AI products",
-      text: "React, Next.js, Node.js and TypeScript on the front and back end. LLM features with provider fallback, guardrails and streaming. Smart contracts in Solidity tested with Foundry.",
-      chips: ["React", "Next.js", "Node.js", "TypeScript", "Solidity", "Foundry"],
+      title: "Full-stack, AI systems & evaluations",
+      text: "TypeScript, React, Next.js, Fastify, and Python/FastAPI. LLM pipelines with LangGraph, MCP tools, pgvector RAG, provider fallback, guardrails, and reproducible evaluation harnesses. Smart contracts in Solidity tested with Foundry.",
+      chips: ["TypeScript", "Next.js", "Python / FastAPI", "LangGraph & MCP", "Solidity", "Docker / K8s"],
     },
     {
       n: "02",
-      title: "Systems analysis and delivery",
-      text: "Requirements, business process documents and technical system designs, test documentation, ASP.NET and SQL Server, SAP and MicroStrategy reporting, Jira and Scrum.",
-      chips: ["BPD / TSD", "ASP.NET", "SQL Server", "SAP", "MicroStrategy", "Jira"],
+      title: "Systems analysis, QA & delivery",
+      text: "Requirements, business process documents and technical system designs, layered test pyramids (pytest, Playwright, AWS emulators), ASP.NET and SQL Server, SAP and MicroStrategy reporting, Jira and Scrum.",
+      chips: ["BPD / TSD", "pytest & Playwright", "ASP.NET", "SQL Server", "Odoo / ERP", "Jira"],
     },
   ],
   id: [
     {
       n: "01",
-      title: "Produk full-stack dan AI",
-      text: "React, Next.js, Node.js, dan TypeScript di sisi frontend maupun backend. Fitur LLM dengan fallback antar-provider, guardrail, dan streaming. Smart contract Solidity yang diuji dengan Foundry.",
-      chips: ["React", "Next.js", "Node.js", "TypeScript", "Solidity", "Foundry"],
+      title: "Full-stack, sistem AI & evaluasi",
+      text: "TypeScript, React, Next.js, Fastify, dan Python/FastAPI. Pipeline LLM dengan LangGraph, tool MCP, RAG pgvector, fallback antar-provider, guardrail, dan harness evaluasi yang dapat diulang. Smart contract Solidity dengan Foundry.",
+      chips: ["TypeScript", "Next.js", "Python / FastAPI", "LangGraph & MCP", "Solidity", "Docker / K8s"],
     },
     {
       n: "02",
-      title: "Analisis sistem dan delivery",
-      text: "Kebutuhan, dokumen proses bisnis dan desain sistem teknis, dokumentasi pengujian, ASP.NET dan SQL Server, pelaporan SAP dan MicroStrategy, serta Jira dan Scrum.",
-      chips: ["BPD / TSD", "ASP.NET", "SQL Server", "SAP", "MicroStrategy", "Jira"],
+      title: "Analisis sistem, QA & delivery",
+      text: "Kebutuhan, dokumen proses bisnis dan desain sistem teknis, piramida tes berlapis (pytest, Playwright, emulator AWS), ASP.NET dan SQL Server, pelaporan SAP dan MicroStrategy, serta Jira dan Scrum.",
+      chips: ["BPD / TSD", "pytest & Playwright", "ASP.NET", "SQL Server", "Odoo / ERP", "Jira"],
     },
   ],
 };
@@ -84,12 +84,12 @@ export const approach: Loc<{ n: string; title: string; text: string; chips: stri
 export const about: Loc<string[]> = {
   en: [
     "I started in enterprise IT. For three years at Astra Graphia IT I wrote and fixed ASP.NET systems, produced business process and technical design documents, and supported an internal ERP ticketing application that met its 95% SLA every month during my support role.",
-    "After a career break for family caregiving and self-directed retraining, I came back in 2026 through the Korea ASEAN Digital Academy, where I was PM and Lead Developer of VeriHire in a team of 5. Since then I built URSSET alone, worked on the backend and AI orchestration of GameForge AI with a team of 4, and published five documented engineering projects.",
+    "After a career break for family caregiving and self-directed retraining, I came back in 2026 through the Korea ASEAN Digital Academy, where I was PM and Lead Developer of VeriHire in a team of 5. Since then I built OpsPilot, Simpang, URSSET, PO Agent, Struk Kilat, and TabDisplay alone, and worked on the backend and AI orchestration of GameForge AI with a team of 4.",
     "I am looking for full-stack or systems-analyst roles on teams that use AI in their product or their workflow. I like turning a vague requirement into a spec, a working feature and a test that proves it. My 2026 work was done in remote teams, and I read and write English professionally.",
   ],
   id: [
     "Saya memulai karier di IT enterprise. Selama tiga tahun di Astra Graphia IT saya menulis dan memperbaiki sistem ASP.NET, menyusun dokumen proses bisnis dan desain sistem teknis, serta mendukung aplikasi ticketing ERP internal yang memenuhi SLA 95% setiap bulan selama saya bertugas di support.",
-    "Setelah jeda karier untuk merawat keluarga dan belajar ulang secara mandiri, saya kembali pada 2026 lewat Korea ASEAN Digital Academy, tempat saya menjadi PM dan Lead Developer VeriHire dalam tim berlima. Sejak itu saya membangun URSSET sendirian, mengerjakan backend dan orkestrasi AI GameForge AI bersama tim berempat, dan mempublikasikan lima proyek engineering yang terdokumentasi.",
+    "Setelah jeda karier untuk merawat keluarga dan belajar ulang secara mandiri, saya kembali pada 2026 lewat Korea ASEAN Digital Academy, tempat saya menjadi PM dan Lead Developer VeriHire dalam tim berlima. Sejak itu saya membangun OpsPilot, Simpang, URSSET, PO Agent, Struk Kilat, dan TabDisplay sendirian, serta mengerjakan backend dan orkestrasi AI GameForge AI bersama tim berempat.",
     "Saya mencari kerja full-stack atau systems analyst di tim yang memakai AI pada produk atau cara kerjanya. Saya suka mengubah kebutuhan yang masih kabur menjadi spesifikasi, fitur yang berjalan, dan tes yang membuktikannya. Pekerjaan saya pada 2026 dilakukan dalam tim remote, dan saya membaca serta menulis bahasa Inggris secara profesional.",
   ],
 };
@@ -180,7 +180,7 @@ export const timeline: Loc<{ date: string; title: string; text: string }[]> = {
     {
       date: "Apr 2026 to now",
       title: "Independent builder and cloud trainee",
-      text: "AWS re/Start (Orbit reStart, Aug - Sep 2026), URSSET, GameForge AI (MAXY Academy Project Sprint for KADA alumni, Sep 2026), Sectors AI Advisor.",
+      text: "OpsPilot (LangGraph + MCP chaos evals), Simpang (AI inference gateway), PO Agent, Struk Kilat (SDET), TabDisplay (Swift), URSSET, GameForge AI (MAXY Academy Sprint, Sep 2026), Sectors AI Advisor, and AWS re/Start (Aug - Sep 2026).",
     },
     {
       date: "Feb to Apr 2026",
@@ -212,7 +212,7 @@ export const timeline: Loc<{ date: string; title: string; text: string }[]> = {
     {
       date: "Apr 2026 sampai sekarang",
       title: "Builder mandiri dan trainee cloud",
-      text: "AWS re/Start (Orbit reStart, Agu - Sep 2026), URSSET, GameForge AI (sprint proyek MAXY Academy untuk alumni KADA, Sep 2026), Sectors AI Advisor.",
+      text: "OpsPilot (evaluasi chaos LangGraph + MCP), Simpang (gateway inferensi AI), PO Agent, Struk Kilat (SDET), TabDisplay (Swift), URSSET, GameForge AI (Sprint MAXY Academy, Sep 2026), Sectors AI Advisor, dan AWS re/Start (Agu - Sep 2026).",
     },
     {
       date: "Feb sampai Apr 2026",

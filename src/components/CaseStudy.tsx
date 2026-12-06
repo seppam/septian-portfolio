@@ -7,7 +7,7 @@ import { langHref, ui, type Lang } from "@/data/i18n";
 import { liveState } from "@/lib/links";
 import { BadgeCluster } from "./Badges";
 import { ProjectVisual, Shot } from "./Media";
-import { ContractsDiagram, PipelineDiagram } from "./Diagrams";
+import { ContractsDiagram, GatewayDiagram, OpsPilotDiagram, PipelineDiagram } from "./Diagrams";
 
 function Sec({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
   return (
@@ -87,6 +87,18 @@ export default function CaseStudy({ p, cs, next, lang }: { p: Project; cs: CS; n
               <figure className="rounded-2xl border hair bg-[var(--surface)] p-4">
                 <ContractsDiagram lang={lang} className="mx-auto h-auto w-full max-w-[460px]" />
                 <figcaption className="small muted mt-3">{c.contractsCaption[lang]}</figcaption>
+              </figure>
+            )}
+            {p.slug === "simpang" && (
+              <figure className="rounded-2xl border hair bg-[var(--surface)] p-4">
+                <GatewayDiagram lang={lang} className="mx-auto h-auto w-full max-w-[460px]" />
+                <figcaption className="small muted mt-3">{c.gatewayCaption[lang]}</figcaption>
+              </figure>
+            )}
+            {p.slug === "opspilot" && (
+              <figure className="rounded-2xl border hair bg-[var(--surface)] p-4">
+                <OpsPilotDiagram lang={lang} className="mx-auto h-auto w-full max-w-[460px]" />
+                <figcaption className="small muted mt-3">{c.opspilotCaption[lang]}</figcaption>
               </figure>
             )}
           </Sec>

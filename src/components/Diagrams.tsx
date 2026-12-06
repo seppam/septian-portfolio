@@ -102,3 +102,94 @@ export function ContractsDiagram({ className = "", lang = "en" }: { className?: 
     </svg>
   );
 }
+
+export function GatewayDiagram({ className = "", lang = "en" }: { className?: string; lang?: "en" | "id" }) {
+  const L = (en: string, id: string) => (lang === "id" ? id : en);
+  return (
+    <svg
+      viewBox="0 0 420 530"
+      className={className}
+      role="img"
+      aria-label={L("Simpang architecture: OpenAI SDK clients and the Vue 3 operator console call Simpang's /v1 API with tenant auth and token quotas. Agent drivers with pgvector RAG and shadow evaluations feed the router with fallback and circuit breakers, dispatching to Groq, Gemini, OpenRouter, Anthropic and Ollama/vLLM while logging usage_events and shadow_runs in Postgres.", "Arsitektur Simpang: klien OpenAI SDK dan konsol operator Vue 3 memanggil API /v1 Simpang dengan autentikasi tenant dan kuota token. Driver agen dengan RAG pgvector dan evaluasi shadow masuk ke router dengan fallback dan circuit breaker, mengirim ke Groq, Gemini, OpenRouter, Anthropic, dan Ollama/vLLM sambil mencatat usage_events dan shadow_runs di Postgres.")}
+    >
+      <rect x="10" y="8" width="195" height="58" rx="10" {...box} />
+      <text x="107" y="31" textAnchor="middle" {...t}>{L("Product apps", "Aplikasi produk")}</text>
+      <text x="107" y="50" textAnchor="middle" {...s}>OpenAI SDK · Bearer sk_...</text>
+      <rect x="215" y="8" width="195" height="58" rx="10" {...box} />
+      <text x="312" y="31" textAnchor="middle" {...t}>{L("Operator console", "Konsol operator")}</text>
+      <text x="312" y="50" textAnchor="middle" {...s}>Vue 3 · OAuth2 + RBAC</text>
+      <Arrow x={107} y1={66} y2={98} />
+      <Arrow x={312} y1={66} y2={98} />
+      <rect x="10" y="98" width="400" height="236" rx="14" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="5 4" />
+      <text x="24" y="120" {...s}>{L("SIMPANG CORE (FASTIFY + TYPESCRIPT)", "INTI SIMPANG (FASTIFY + TYPESCRIPT)")}</text>
+      <rect x="30" y="132" width="360" height="48" rx="10" {...mine} />
+      <text x="210" y="153" textAnchor="middle" {...t}>/v1 API · {L("Auth, Quotas & Validation", "Auth, Kuota & Validasi")}</text>
+      <text x="210" y="170" textAnchor="middle" {...s}>{L("SHA-256 tenant keys · monthly token caps", "Kunci tenant SHA-256 · batas token bulanan")}</text>
+      <Arrow x={210} y1={180} y2={200} />
+      <rect x="30" y="200" width="360" height="52" rx="10" {...mine} />
+      <text x="210" y="222" textAnchor="middle" {...t}>{L("Agent drivers · RAG · Shadow evals", "Driver agen · RAG · Evaluasi shadow")}</text>
+      <text x="210" y="241" textAnchor="middle" {...s}>{L("stable / canary channels · schema check", "kanal stable / canary · cek skema")}</text>
+      <Arrow x={210} y1={252} y2={272} />
+      <rect x="30" y="272" width="360" height="48" rx="10" {...mine} />
+      <text x="210" y="293" textAnchor="middle" {...t}>{L("Router · Fallback · Circuit breaker", "Router · Fallback · Circuit breaker")}</text>
+      <text x="210" y="311" textAnchor="middle" {...s}>simpang/fast · quality · cheap · local</text>
+      <Arrow x={115} y1={334} y2={366} />
+      <Arrow x={305} y1={334} y2={366} />
+      <rect x="10" y="366" width="195" height="72" rx="10" {...box} />
+      <text x="107" y="390" textAnchor="middle" {...t}>{L("Cloud & local LLMs", "LLM cloud & lokal")}</text>
+      <text x="107" y="409" textAnchor="middle" {...s}>Groq · Gemini · OpenRouter</text>
+      <text x="107" y="426" textAnchor="middle" {...s}>Anthropic · Ollama / vLLM</text>
+      <rect x="215" y="366" width="195" height="72" rx="10" {...box} />
+      <text x="312" y="390" textAnchor="middle" {...t}>Postgres + pgvector</text>
+      <text x="312" y="409" textAnchor="middle" {...s}>usage_events · shadow_runs</text>
+      <text x="312" y="426" textAnchor="middle" {...s}>{L("HNSW cosine chunks", "Chunk kosinus HNSW")}</text>
+      <rect x="10" y="460" width="400" height="54" rx="10" {...box} />
+      <text x="210" y="483" textAnchor="middle" {...t}>{L("CI Eval Gate · Helm / Kubernetes", "Gerbang Evaluasi CI · Helm / Kubernetes")}</text>
+      <text x="210" y="502" textAnchor="middle" {...s}>{L("Canary promoted only within baseline tolerance", "Canary dipromosikan hanya jika lolos ambang baseline")}</text>
+    </svg>
+  );
+}
+
+export function OpsPilotDiagram({ className = "", lang = "en" }: { className?: string; lang?: "en" | "id" }) {
+  const L = (en: string, id: string) => (lang === "id" ? id : en);
+  return (
+    <svg
+      viewBox="0 0 420 530"
+      className={className}
+      role="img"
+      aria-label={L("OpsPilot architecture: the Warung Cepat microservice stack emits metrics, logs and traces to Prometheus, Loki and Jaeger. Alertmanager webhooks trigger the LangGraph agent, which runs deterministic triage and read-only MCP tools with a token/step budget, then proposes actions for human approval before the allowlisted action runner executes them.", "Arsitektur OpsPilot: stack microservis Warung Cepat mengirim metrik, log, dan trace ke Prometheus, Loki, dan Jaeger. Webhook Alertmanager memicu agen LangGraph yang menjalankan triase deterministik dan tool MCP read-only dengan anggaran token/langkah, lalu mengusulkan aksi untuk persetujuan manusia sebelum dijalankan action runner.")}
+    >
+      <rect x="10" y="8" width="400" height="58" rx="10" {...box} />
+      <text x="210" y="31" textAnchor="middle" {...t}>{L("Warung Cepat microservice stack", "Stack microservis Warung Cepat")}</text>
+      <text x="210" y="50" textAnchor="middle" {...s}>FastAPI order-api x2 · Redis worker · Postgres · Toxiproxy</text>
+      <Arrow x={107} y1={66} y2={98} />
+      <Arrow x={312} y1={66} y2={98} />
+      <rect x="10" y="98" width="195" height="62" rx="10" {...box} />
+      <text x="107" y="122" textAnchor="middle" {...t}>{L("Observability", "Observabilitas")}</text>
+      <text x="107" y="142" textAnchor="middle" {...s}>Prometheus · Loki · Jaeger</text>
+      <rect x="215" y="98" width="195" height="62" rx="10" {...box} />
+      <text x="312" y="122" textAnchor="middle" {...t}>Alertmanager</text>
+      <text x="312" y="142" textAnchor="middle" {...s}>{L("Fires webhook on incident", "Kirim webhook saat insiden")}</text>
+      <Arrow x={210} y1={160} y2={194} />
+      <rect x="10" y="194" width="400" height="168" rx="14" fill="none" stroke="var(--accent)" strokeWidth="1.5" strokeDasharray="5 4" />
+      <text x="24" y="216" {...s}>{L("LANGGRAPH INVESTIGATION AGENT", "AGEN INVESTIGASI LANGGRAPH")}</text>
+      <rect x="30" y="228" width="360" height="52" rx="10" {...mine} />
+      <text x="210" y="250" textAnchor="middle" {...t}>{L("Triage -> Plan -> MCP Read-Only Tools", "Triase -> Rencana -> Tool MCP Read-Only")}</text>
+      <text x="210" y="269" textAnchor="middle" {...s}>{L("Token & step budget · runbook-scoped tools", "Anggaran token & langkah · tool sesuai runbook")}</text>
+      <Arrow x={210} y1={280} y2={298} />
+      <rect x="30" y="298" width="360" height="50" rx="10" {...mine} />
+      <text x="210" y="319" textAnchor="middle" {...t}>{L("Root cause + cited evidence", "Akar masalah + bukti tercantum")}</text>
+      <text x="210" y="337" textAnchor="middle" {...s}>Groq → Gemini → OpenRouter {L("fallback", "fallback")}</text>
+      <Arrow x={115} y1={362} y2={394} />
+      <Arrow x={305} y1={362} y2={394} />
+      <rect x="10" y="394" width="195" height="58" rx="10" {...box} />
+      <text x="107" y="418" textAnchor="middle" {...t}>{L("Human approval UI", "UI persetujuan manusia")}</text>
+      <text x="107" y="437" textAnchor="middle" {...s}>{L("Approve / reject + audit trail", "Setujui / tolak + jejak audit")}</text>
+      <rect x="215" y="394" width="195" height="58" rx="10" {...box} />
+      <text x="312" y="418" textAnchor="middle" {...t}>Action runner</text>
+      <text x="312" y="437" textAnchor="middle" {...s}>{L("Allowlisted remediation only", "Hanya remediasi dalam allowlist")}</text>
+      <rect x="10" y="470" width="400" height="46" rx="10" {...box} />
+      <text x="210" y="498" textAnchor="middle" {...s}>{L("Evaluated on 14 chaos cases × 5 variants (210 runs)", "Dievaluasi pada 14 kasus chaos × 5 varian (210 run)")}</text>
+    </svg>
+  );
+}

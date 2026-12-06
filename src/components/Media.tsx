@@ -2,7 +2,7 @@ import Image from "next/image";
 import type { Project, ProjectImage } from "@/data/projects";
 import { ui, type Lang } from "@/data/i18n";
 import ClipPlayer from "./ClipPlayer";
-import { ContractsDiagram, PipelineDiagram } from "./Diagrams";
+import { ContractsDiagram, GatewayDiagram, OpsPilotDiagram, PipelineDiagram } from "./Diagrams";
 
 export function Shot({ img, lang, sizes, priority = false }: { img: ProjectImage; lang: Lang; sizes: string; priority?: boolean }) {
   return (
@@ -57,6 +57,20 @@ export function ProjectVisual({ p, lang, variant }: { p: Project; lang: Lang; va
       </div>
     );
   }
-  if (p.visual === "contracts") return <ContractsDiagram className="mx-auto h-auto w-full max-w-[400px]" />;
+  if (p.visual === "contracts") return <ContractsDiagram className="mx-auto h-auto w-full max-w-[400px]" lang={lang} />;
+  if (p.visual === "gateway") {
+    return (
+      <div className="rounded-2xl border hair bg-[var(--surface)] p-3">
+        <GatewayDiagram className={`mx-auto h-auto w-full ${variant === "hero" ? "max-w-[460px]" : "max-w-[400px]"}`} lang={lang} />
+      </div>
+    );
+  }
+  if (p.visual === "opspilot") {
+    return (
+      <div className="rounded-2xl border hair bg-[var(--surface)] p-3">
+        <OpsPilotDiagram className={`mx-auto h-auto w-full ${variant === "hero" ? "max-w-[460px]" : "max-w-[400px]"}`} lang={lang} />
+      </div>
+    );
+  }
   return null;
 }

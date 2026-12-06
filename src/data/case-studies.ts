@@ -15,6 +15,182 @@ export type CaseStudy = {
 };
 
 export const caseStudies: Record<string, Loc<CaseStudy>> = {
+  opspilot: {
+    en: {
+      role: "Solo engineer",
+      team: "Solo",
+      time: "Nov 2026",
+      problem: [
+        "When a microservice alerts at 2 a.m., engineers spend most of their time jumping between Prometheus, Loki, Jaeger, deploy logs, and database state to separate real root causes from noisy downstream symptoms.",
+        "OpsPilot was built to practice the full reliability engineering loop: a realistic system to observe, k6 load testing, 15 injectable chaos failures, a budgeted investigation agent with read-only MCP tools, a human-approval UI, and a 210-run evaluation harness.",
+      ],
+      myRole: {
+        did: [
+          "Built the entire Warung Cepat demo stack (FastAPI order API, Redis queue worker, Postgres + pgvector, payment mock, Toxiproxy) and its Prometheus, Loki, Jaeger, and Grafana observability pipeline.",
+          "Implemented the LangGraph investigation agent with deterministic triage, runbook-scoped MCP read-only tools, token/step budgets, and a Groq -> Gemini -> OpenRouter fallback chain.",
+          "Built the OpsPilot review UI, the allowlisted action runner with audit trail, k6 load tests (finding and fixing an HTTP-layer bottleneck), and the 14-case chaos evaluation harness.",
+        ],
+      },
+      approach: [
+        "Alertmanager fires a webhook to OpsPilot when a threshold breaches. Before calling any LLM, deterministic triage collects an initial evidence pack and selects the matching runbook's tool allowlist.",
+        "The LangGraph agent investigates within strict step and token budgets, writes a structured diagnosis with cited evidence and proposed remediations, and waits for a human operator to approve or reject before the separate action runner executes anything.",
+      ],
+      decisions: [
+        {
+          title: "Read-only MCP tools + separate allowlisted action runner",
+          text: "The LLM agent never gets write credentials or shell access. Every remediation (restarting a worker, toggling a feature flag, clearing a stuck state) must be approved in the review UI and executed by an allowlisted runner with an audit log.",
+        },
+        {
+          title: "Deterministic triage pack before the agent loop",
+          text: "In the 210-run evaluation, removing the deterministic triage evidence pack (variant V4) spiked median token usage from 4,279 to 14,646 tokens and doubled latency from 4.1 s to 8.4 s while slightly lowering accuracy.",
+        },
+        {
+          title: "Measuring memory honestly",
+          text: "The pgvector incident-memory variant (V1 vs V5) showed that in all 210 runs, no prior retrieval cleared the similarity threshold—meaning memory had zero effect in this benchmark. Recording negative results prevented overclaiming.",
+        },
+      ],
+      results: [
+        "210 scored evaluation runs (14 chaos cases × 5 variants × 3 rounds): V1 achieved 75.0% accuracy with a median of 4,279 tokens, 4.1 s latency, and $0.00023 per correct diagnosis.",
+        "Load test fix on 6 CPUs: p95 latency at 600 req/s dropped from 197.1 ms to 78.8 ms (p50 from 35.4 ms to 4.7 ms, 0.0% 5xx); 10-minute 200 req/s soak passed 120,001 requests with zero restarts.",
+        "Offline CI runs ruff, unit tests with fake models and recorded tool outputs, promtool/amtool validation, and a full Docker Compose smoke test.",
+      ],
+      learned: [
+        "Pre-fetching structured triage evidence before handing off to an LLM saves ~3× tokens and halves latency compared to letting the agent discover everything from scratch.",
+        "Next: expand the chaos corpus with multi-service cascading faults and test tighter confidence calibration so confident-wrong diagnoses drop.",
+      ],
+    },
+    id: {
+      role: "Engineer tunggal",
+      team: "Solo",
+      time: "Nov 2026",
+      problem: [
+        "Saat alert microservis berbunyi dini hari, engineer menghabiskan sebagian besar waktu berpindah antara Prometheus, Loki, Jaeger, log deploy, dan status database untuk membedakan akar masalah dari gejala turunan.",
+        "OpsPilot dibangun untuk melatih siklus penuh reliability engineering: sistem yang diamati, load test k6, 15 kegagalan chaos yang bisa disuntikkan, agen investigasi beranggaran token dengan tool MCP read-only, UI persetujuan manusia, serta evaluasi 210 run.",
+      ],
+      myRole: {
+        did: [
+          "Membangun seluruh stack demo Warung Cepat (API order FastAPI, worker antrean Redis, Postgres + pgvector, payment mock, Toxiproxy) beserta pipeline observabilitas Prometheus, Loki, Jaeger, dan Grafana.",
+          "Mengimplementasikan agen investigasi LangGraph dengan triase deterministik, tool MCP read-only sesuai runbook, anggaran token/langkah, serta rantai fallback Groq -> Gemini -> OpenRouter.",
+          "Membangun UI tinjauan OpsPilot, action runner ber-allowlist dengan jejak audit, load test k6 (menemukan dan memperbaiki bottleneck lapisan HTTP), serta harness evaluasi 14 kasus chaos.",
+        ],
+      },
+      approach: [
+        "Alertmanager mengirim webhook ke OpsPilot saat ambang batas terlampaui. Sebelum memanggil LLM, triase deterministik mengumpulkan paket bukti awal dan memilih daftar tool sesuai runbook.",
+        "Agen LangGraph melakukan investigasi dalam batas langkah dan token yang ketat, menulis diagnosis terstruktur dengan bukti yang dikutip serta usulan remediasi, lalu menunggu operator manusia menyetujui atau menolak sebelum action runner mengeksekusi apa pun.",
+      ],
+      decisions: [
+        {
+          title: "Tool MCP read-only + action runner ber-allowlist terpisah",
+          text: "Agen LLM tidak pernah memegang kredensial tulis atau akses shell. Setiap remediasi harus disetujui di UI tinjauan dan dijalankan oleh runner terpisah yang hanya menerima aksi dalam allowlist.",
+        },
+        {
+          title: "Paket triase deterministik sebelum loop agen",
+          text: "Pada evaluasi 210 run, menghapus paket bukti triase (varian V4) melonjakkan median token dari 4.279 ke 14.646 token dan menggandakan latensi dari 4,1 detik ke 8,4 detik.",
+        },
+        {
+          title: "Mencatat hasil memori secara jujur",
+          text: "Pada seluruh 210 run, tidak ada pengambilan memori pgvector yang melewati ambang kemiripan, sehingga memori tidak memberi efek di benchmark ini. Mencatat hasil negatif menjaga klaim tetap jujur.",
+        },
+      ],
+      results: [
+        "210 run evaluasi (14 kasus chaos × 5 varian × 3 putaran): V1 mencapai akurasi 75,0% dengan median 4.279 token, latensi 4,1 detik, dan biaya $0,00023 per diagnosis benar.",
+        "Perbaikan load test pada 6 CPU: latensi p95 di 600 req/s turun dari 197,1 ms ke 78,8 ms (p50 35,4 ms ke 4,7 ms, 0,0% 5xx); uji rendam 10 menit di 200 req/s melayani 120.001 permintaan tanpa restart.",
+        "CI offline menjalankan ruff, tes unit dengan model palsu, validasi promtool/amtool, serta smoke test Docker Compose.",
+      ],
+      learned: [
+        "Mengumpulkan bukti triase terstruktur secara deterministik sebelum menyerahkan ke LLM menghemat ~3× token dan memangkas latensi hingga separuhnya.",
+        "Berikutnya: memperluas korpus chaos dengan kegagalan berantai multi-layanan dan kalibrasi keyakinan agar diagnosis yang salah tetapi percaya diri berkurang.",
+      ],
+    },
+  },
+  simpang: {
+    en: {
+      role: "Solo engineer",
+      team: "Solo",
+      time: "Oct–Nov 2026",
+      problem: [
+        "Applications calling multiple LLM providers quickly accumulate duplicated retry logic, unmeasured token spend, and prompt changes shipped without knowing whether accuracy improved or regressed.",
+        "Simpang (Indonesian for junction) provides one governed OpenAI-compatible gateway where tenant quotas, multi-provider fallback, RAG drivers, shadow traffic, and CI-gated evaluations live in one place.",
+      ],
+      myRole: {
+        did: [
+          "Designed and built the Fastify + TypeScript `/v1/chat/completions` gateway, SSE streaming with usage chunks, vendor error classification, circuit breakers, and routing catalog (`fast`, `quality`, `cheap`, `local`).",
+          "Built per-tenant SHA-256 API keys, monthly token quota enforcement, Postgres + pgvector HNSW RAG, versioned agent drivers (`stable` / `canary`) with background shadow traffic, and the Vue 3 OAuth2/RBAC operator console.",
+          "Created the deterministic evaluation harness (`npm run eval:gate`), Dockerfile, and Kubernetes Helm chart with migration hooks and probes.",
+        ],
+      },
+      approach: [
+        "Clients send standard OpenAI SDK requests to `/v1/chat/completions` or invoke versioned drivers via `/v1/drivers/:name/invoke`. Simpang authenticates the tenant key, checks monthly token caps before any upstream call, and routes through the catalog with automatic fallback.",
+        "Every provider attempt writes a `usage_events` row with tokens, latency, and cost. A configurable sample of `stable` driver calls is replayed asynchronously on `canary`, storing agreement, latency, and cost deltas in `shadow_runs`.",
+      ],
+      decisions: [
+        {
+          title: "Evaluations on the real production code path",
+          text: "Rather than evaluating prompts in a separate notebook, `npm run eval` runs the exact driver, retriever, and schema validator code path used in production and blocks canary promotion in CI if metrics regress.",
+        },
+        {
+          title: "Graders are code and need error analysis too",
+          text: "Between eval rounds r1 and r2, a reader flagged whether v2's jump was real or grader noise. Auditing failing outputs and adding `eval:regrade` proved a real grader bug on missing-info scoring and kept metrics trustworthy.",
+        },
+        {
+          title: "Explicit vendor error classification",
+          text: "Upstream failures are normalized into bad_request, not_found, auth, rate_limit, server, timeout, network, or aborted—so retired models fail fast with 400/404 instead of burning fallback retries.",
+        },
+      ],
+      results: [
+        "Ticket-triage driver (v1 -> v2 on Groq gpt-oss-20b): task success rose from 10% to 33%, priority accuracy from 27% to 50%, missing-info F1 from 0.23 to 0.52, and cost per completed task dropped 3× ($0.000612 -> $0.000195).",
+        "Portfolio-QA driver (18 questions incl. 5 declines/injections): 94.4% overall task success (51/54) and 100% excluding rate-limit errors (51/51).",
+        "Unit and integration test suite running against isolated Postgres test databases, plus Kubernetes Helm chart verified on `kind`.",
+      ],
+      learned: [
+        "Cost per completed task is a far more useful metric than raw token price: a cheaper prompt that fails validation costs more per success than a slightly longer one that passes on the first try.",
+        "Next: add semantic caching for repeated read-only queries and expand multi-region provider latency tracking.",
+      ],
+    },
+    id: {
+      role: "Engineer tunggal",
+      team: "Solo",
+      time: "Okt–Nov 2026",
+      problem: [
+        "Aplikasi yang memanggil banyak provider LLM cepat menumpuk logika retry yang terduplikasi, biaya token yang tidak terukur, dan perubahan prompt yang dirilis tanpa tahu apakah akurasinya naik atau turun.",
+        "Simpang menyediakan satu gateway kompatibel OpenAI yang terkelola: kuota tenant, fallback multi-provider, driver RAG, traffic shadow, dan evaluasi ber-gerbang CI berada di satu tempat.",
+      ],
+      myRole: {
+        did: [
+          "Merancang dan membangun gateway `/v1/chat/completions` dengan Fastify + TypeScript, streaming SSE dengan usage chunk, klasifikasi error vendor, circuit breaker, dan katalog routing (`fast`, `quality`, `cheap`, `local`).",
+          "Membangun kunci API tenant SHA-256, penegakan kuota token bulanan, RAG Postgres + pgvector HNSW, driver agen berversi (`stable` / `canary`) dengan traffic shadow, serta konsol operator Vue 3 dengan OAuth2/RBAC.",
+          "Membuat harness evaluasi deterministik (`npm run eval:gate`), Dockerfile, dan Helm chart Kubernetes lengkap dengan hook migrasi dan probe.",
+        ],
+      },
+      approach: [
+        "Klien mengirim permintaan OpenAI SDK standar ke `/v1/chat/completions` atau memanggil driver berversi lewat `/v1/drivers/:name/invoke`. Simpang memverifikasi kunci tenant, memeriksa kuota bulanan sebelum memanggil upstream, lalu melakukan routing dengan fallback otomatis.",
+        "Setiap percobaan ke provider mencatat baris `usage_events` berisi token, latensi, dan biaya. Sampel panggilan driver `stable` diputar ulang secara asinkron pada `canary`, lalu menyimpan selisih kesepakatan, latensi, dan biaya di `shadow_runs`.",
+      ],
+      decisions: [
+        {
+          title: "Evaluasi pada jalur kode produksi yang sesungguhnya",
+          text: "Alih-alih mengevaluasi prompt di notebook terpisah, `npm run eval` menjalankan jalur driver, retriever, dan validator skema yang sama persis dengan produksi dan menahan promosi canary di CI jika metrik turun.",
+        },
+        {
+          title: "Grader adalah kode yang juga butuh analisis error",
+          text: "Di antara putaran evaluasi r1 dan r2, audit terhadap output yang gagal menemukan bug pada penilaian missing-info. Menambahkan `eval:regrade` memastikan setiap angka metrik bisa dipertanggungjawabkan.",
+        },
+        {
+          title: "Klasifikasi error vendor yang eksplisit",
+          text: "Kegagalan upstream dinormalisasi menjadi bad_request, not_found, auth, rate_limit, server, timeout, network, atau aborted—sehingga model yang sudah pensiun gagal cepat tanpa memboroskan retry fallback.",
+        },
+      ],
+      results: [
+        "Driver ticket-triage (v1 -> v2 pada Groq gpt-oss-20b): keberhasilan tugas naik dari 10% ke 33%, akurasi prioritas dari 27% ke 50%, F1 info kurang dari 0,23 ke 0,52, dan biaya per tugas turun 3× ($0,000612 -> $0,000195).",
+        "Driver portfolio-QA (18 pertanyaan termasuk 5 penolakan/injeksi): 94,4% keberhasilan total (51/54) dan 100% di luar error rate-limit (51/51).",
+        "Rangkaian tes unit dan integrasi terhadap database Postgres uji terisolasi, serta Helm chart Kubernetes yang diverifikasi di `kind`.",
+      ],
+      learned: [
+        "Biaya per tugas yang berhasil jauh lebih bermakna daripada harga per token: prompt murah yang sering gagal validasi jauh lebih mahal per keberhasilan.",
+        "Berikutnya: menambah cache semantik untuk kueri read-only yang berulang dan pelacakan latensi provider lintas wilayah.",
+      ],
+    },
+  },
   ursset: {
     en: {
       role: "Solo builder",

@@ -9,6 +9,7 @@
 import type { Loc } from "./i18n";
 
 export type Badge = "solo" | "team" | "participant" | "prototype" | "notlive" | "pm" | "browserDemo";
+export type ProjectCategory = "ai" | "systems" | "tools";
 
 export type ProjectImage = {
   src: string;
@@ -31,6 +32,9 @@ export type Project = {
   slug: string;
   tier: 1 | 2 | 3;
   order: number;
+  featured?: boolean;
+  category?: ProjectCategory;
+  highlight?: Loc<string>;
   title: string;
   meta: Loc<string>;
   oneLiner: Loc<string>;
@@ -51,7 +55,7 @@ export type Project = {
   images?: ProjectImage[];
   /** Optional short silent clip; loads only when the visitor presses play. Needs an image as the first desktop shot. */
   clip?: Clip;
-  visual?: "pipeline" | "contracts";
+  visual?: "pipeline" | "contracts" | "gateway" | "opspilot";
   caseStudy?: boolean;
 };
 
@@ -60,9 +64,126 @@ const REPO: Loc<string> = { en: "Repo", id: "Repo" };
 
 export const projects: Project[] = [
   {
-    slug: "ursset",
+    slug: "opspilot",
     tier: 1,
     order: 1,
+    featured: true,
+    title: "OpsPilot",
+    meta: { en: "Solo · Systems & AI · Nov 2026", id: "Solo · Sistem & AI · Nov 2026" },
+    oneLiner: {
+      en: "LLM incident-investigation agent (LangGraph + MCP) over a dockerised microservice stack with 15 injectable chaos cases, human approval, and a 210-run evaluation.",
+      id: "Agen investigasi insiden LLM (LangGraph + MCP) di atas stack microservis Docker dengan 15 kasus chaos, persetujuan manusia, dan evaluasi 210 run.",
+    },
+    bullets: {
+      en: [
+        "Monitors a 6-service e-commerce stack (FastAPI, Redis, Postgres, Prometheus, Loki, Jaeger) and investigates Alertmanager webhooks via read-only MCP tools.",
+        "Deterministic triage + budgeted LangGraph loop, human-in-the-loop approval UI, and an allowlisted action runner with audit trail.",
+        "Evaluated across 210 scored runs (14 chaos cases × 5 variants): 75.0% accuracy at $0.00023 per correct diagnosis on a free model chain.",
+      ],
+      id: [
+        "Memantau stack e-commerce 6 layanan (FastAPI, Redis, Postgres, Prometheus, Loki, Jaeger) dan menginvestigasi webhook Alertmanager lewat tool MCP read-only.",
+        "Triase deterministik + loop LangGraph beranggaran token, UI persetujuan manusia, dan action runner ber-allowlist dengan jejak audit.",
+        "Dievaluasi pada 210 run (14 kasus chaos × 5 varian): akurasi 75,0% dengan biaya $0,00023 per diagnosis benar di rantai model gratis.",
+      ],
+    },
+    stack: ["Python", "LangGraph", "MCP", "FastAPI", "Prometheus / Grafana"],
+    badges: ["solo", "notlive"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/opspilot") }],
+      readme: gh("seppam/opspilot#readme"),
+      repoNote: {
+        en: "Runs locally via Docker Compose (needs 6 CPUs / 4 GiB RAM for the full observability + chaos stack).",
+        id: "Dijalankan lokal lewat Docker Compose (membutuhkan 6 CPU / 4 GiB RAM untuk seluruh stack observabilitas + chaos).",
+      },
+    },
+    images: [
+      {
+        src: "/work/opspilot/detail.webp",
+        alt: {
+          en: "OpsPilot incident detail page showing root cause diagnosis, cited evidence, executed remediation action, and audit trail",
+          id: "Halaman detail insiden OpsPilot yang menampilkan diagnosis akar masalah, bukti, aksi remediasi, dan jejak audit",
+        },
+        kind: "desktop",
+        width: 880,
+        height: 856,
+        caption: {
+          en: "Incident detail view: diagnosis, cited evidence, human approval, and action audit trail.",
+          id: "Tampilan detail insiden: diagnosis, bukti tercantum, persetujuan manusia, dan jejak audit aksi.",
+        },
+      },
+      {
+        src: "/work/opspilot/list.webp",
+        alt: {
+          en: "OpsPilot incident list showing active and resolved chaos incidents with status badges",
+          id: "Daftar insiden OpsPilot yang menampilkan insiden chaos aktif dan selesai beserta lencana status",
+        },
+        kind: "desktop",
+        width: 880,
+        height: 550,
+        caption: {
+          en: "Incident list view with triage status and LLM token usage.",
+          id: "Daftar insiden dengan status triase dan pemakaian token LLM.",
+        },
+      },
+      {
+        src: "/work/opspilot/grafana.webp",
+        alt: {
+          en: "Grafana overview dashboard for the Warung Cepat microservice stack showing request rate, latency, and error metrics",
+          id: "Dasbor ringkasan Grafana untuk stack microservis Warung Cepat yang menampilkan laju permintaan, latensi, dan error",
+        },
+        kind: "desktop",
+        width: 880,
+        height: 591,
+        caption: {
+          en: "Grafana dashboard for the Warung Cepat stack with deploy annotations.",
+          id: "Dasbor Grafana untuk stack Warung Cepat dengan anotasi deploy.",
+        },
+      },
+    ],
+    visual: "opspilot",
+    caseStudy: true,
+  },
+  {
+    slug: "simpang",
+    tier: 1,
+    order: 2,
+    featured: true,
+    title: "Simpang",
+    meta: { en: "Solo · AI Infrastructure · Oct–Nov 2026", id: "Solo · Infrastruktur AI · Okt–Nov 2026" },
+    oneLiner: {
+      en: "Governed OpenAI-compatible inference gateway routing across 6 cloud and self-hosted LLM providers with per-tenant quotas, pgvector RAG drivers, shadow traffic, and CI-gated evaluations.",
+      id: "Gateway inferensi kompatibel OpenAI dengan tata kelola: routing ke 6 provider LLM cloud dan self-hosted, kuota per tenant, driver RAG pgvector, traffic shadow, dan evaluasi ber-gerbang CI.",
+    },
+    bullets: {
+      en: [
+        "Fastify + TypeScript `/v1/chat/completions` gateway supporting Groq, Gemini, OpenRouter, Hugging Face, Anthropic, and Ollama/vLLM with circuit breakers.",
+        "Per-tenant SHA-256 API keys, monthly token caps, OAuth2/RBAC Vue 3 operator console, and Helm chart for Kubernetes.",
+        "CI-gated evals: ticket-triage task success rose from 10% to 33% at 3× lower cost; portfolio-qa hit 94.4% task success (100% excl. rate limits).",
+      ],
+      id: [
+        "Gateway `/v1/chat/completions` Fastify + TypeScript yang mendukung Groq, Gemini, OpenRouter, Hugging Face, Anthropic, dan Ollama/vLLM dengan circuit breaker.",
+        "Kunci API tenant SHA-256, batas token bulanan, konsol operator Vue 3 dengan OAuth2/RBAC, serta Helm chart untuk Kubernetes.",
+        "Evaluasi ber-gerbang CI: keberhasilan ticket-triage naik dari 10% ke 33% dengan biaya 3× lebih hemat; portfolio-qa mencapai 94,4% (100% di luar rate limit).",
+      ],
+    },
+    stack: ["TypeScript", "Fastify", "Postgres / pgvector", "Vue 3", "Kubernetes / Helm"],
+    badges: ["solo", "notlive"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/simpang") }],
+      readme: gh("seppam/simpang#readme"),
+      repoNote: {
+        en: "Runs locally via Docker Compose + Postgres/pgvector or kind Kubernetes.",
+        id: "Dijalankan lokal lewat Docker Compose + Postgres/pgvector atau kind Kubernetes.",
+      },
+    },
+    visual: "gateway",
+    caseStudy: true,
+  },
+  {
+    slug: "ursset",
+    tier: 1,
+    order: 3,
+    featured: true,
     title: "URSSET",
     meta: { en: "Hackathon · Solo · Oct 2026", id: "Hackathon · Solo · Okt 2026" },
     oneLiner: {
@@ -166,7 +287,8 @@ export const projects: Project[] = [
   {
     slug: "gameforge",
     tier: 1,
-    order: 2,
+    order: 4,
+    featured: true,
     title: "GameForge AI",
     meta: { en: "Team of 4 · Remote · Sep 2026", id: "Tim berempat · Remote · Sep 2026" },
     oneLiner: {
@@ -274,7 +396,8 @@ export const projects: Project[] = [
   {
     slug: "sectors-ai-advisor",
     tier: 1,
-    order: 3,
+    order: 5,
+    featured: false,
     title: "Sectors AI Advisor",
     meta: { en: "Hackathon · Solo · Oct 2026", id: "Hackathon · Solo · Okt 2026" },
     oneLiner: {
@@ -322,7 +445,8 @@ export const projects: Project[] = [
   {
     slug: "verihire",
     tier: 1,
-    order: 4,
+    order: 6,
+    featured: false,
     title: "VeriHire",
     meta: { en: "KADA Phase 3 · Team of 5 · Feb to Apr 2026", id: "KADA Phase 3 · Tim berlima · Feb sampai Apr 2026" },
     oneLiner: {
@@ -355,9 +479,183 @@ export const projects: Project[] = [
 
   // Tier 2: first sentence of each repo README, claims limited to what it says.
   {
-    slug: "wms-distribution-center",
+    slug: "po-agent",
     tier: 2,
     order: 1,
+    category: "ai",
+    highlight: { en: "92.5% SKU · 0 unflagged errors", id: "92,5% SKU · 0 error tanpa peringatan" },
+    title: "PO Agent",
+    meta: { en: "Forward-deployed AI", id: "AI forward-deployed" },
+    oneLiner: {
+      en: "Converts shop purchase orders (PDFs, handwritten photos, Excel) into draft Odoo ERP sales orders with human-in-the-loop review and prompt-injection checks.",
+      id: "Mengubah purchase order toko (PDF, foto tulisan tangan, Excel) menjadi draf sales order Odoo ERP dengan peninjauan manusia dan deteksi prompt injection.",
+    },
+    stack: ["Python", "FastAPI", "HTMX", "Odoo 19", "Playwright"],
+    badges: ["solo"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/fde-portfolio") }],
+      readme: gh("seppam/fde-portfolio#readme"),
+    },
+    images: [
+      {
+        src: "/work/po-agent/review.webp",
+        alt: {
+          en: "PO Agent review screen showing an ambiguous line item flagged for admin confirmation before creating an Odoo draft quotation",
+          id: "Layar tinjauan PO Agent yang menandai item ambigu untuk dikonfirmasi admin sebelum membuat draf penawaran di Odoo",
+        },
+        kind: "desktop",
+        width: 720,
+        height: 450,
+      },
+    ],
+  },
+  {
+    slug: "struk-kilat",
+    tier: 2,
+    order: 2,
+    category: "systems",
+    highlight: { en: "78 tests · 87% coverage", id: "78 tes · 87% cakupan" },
+    title: "Struk Kilat",
+    meta: { en: "SDET & test pyramid", id: "SDET & piramida tes" },
+    oneLiner: {
+      en: "FastAPI + S3/SQS expense-report app tested across 5 layers: unit, API, integration against 3 AWS emulators (moto, Floci, and a custom stdlib mini_aws), and Playwright E2E.",
+      id: "Aplikasi laporan pengeluaran FastAPI + S3/SQS yang diuji dalam 5 lapisan: unit, API, integrasi terhadap 3 emulator AWS (moto, Floci, dan mini_aws buatan sendiri), serta Playwright E2E.",
+    },
+    stack: ["Python", "FastAPI", "pytest", "Playwright", "AWS S3/SQS"],
+    badges: ["solo"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/sdet-portfolio") }],
+      readme: gh("seppam/sdet-portfolio#readme"),
+    },
+    images: [
+      {
+        src: "/work/struk-kilat/result.webp",
+        alt: {
+          en: "Struk Kilat job result showing category totals and four rejected CSV rows with per-row validation reasons",
+          id: "Hasil pemrosesan Struk Kilat yang menampilkan total per kategori dan empat baris CSV yang ditolak beserta alasannya",
+        },
+        kind: "desktop",
+        width: 720,
+        height: 690,
+      },
+    ],
+  },
+  {
+    slug: "tabdisplay",
+    tier: 2,
+    order: 3,
+    category: "tools",
+    highlight: { en: "2560×1600 · 60fps · Swift", id: "2560×1600 · 60fps · Swift" },
+    title: "TabDisplay",
+    meta: { en: "macOS menu bar app", id: "Aplikasi menu bar macOS" },
+    oneLiner: {
+      en: "Use an Android tablet as an extended display for macOS over USB or Wi-Fi—Menu bar Swift app using ScreenCaptureKit & VideoToolbox H.264 to Chrome WebCodecs, with touch and S Pen input.",
+      id: "Gunakan tablet Android sebagai layar tambahan macOS lewat USB atau Wi-Fi—aplikasi menu bar Swift memakai ScreenCaptureKit & VideoToolbox H.264 ke Chrome WebCodecs, lengkap dengan input sentuh dan S Pen.",
+    },
+    stack: ["Swift", "ScreenCaptureKit", "VideoToolbox", "WebCodecs", "ADB"],
+    badges: ["solo"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/TabDisplay") }],
+      readme: gh("seppam/TabDisplay#readme"),
+    },
+    images: [
+      {
+        src: "/work/tabdisplay/tablet.webp",
+        alt: {
+          en: "macOS desktop extended onto a Galaxy Tab S8 over Chrome with a handwritten note using the S Pen",
+          id: "Desktop macOS yang diperluas ke Galaxy Tab S8 lewat Chrome dengan catatan tulisan tangan menggunakan S Pen",
+        },
+        kind: "desktop",
+        width: 720,
+        height: 450,
+      },
+    ],
+  },
+  {
+    slug: "msp-ops-copilot",
+    tier: 2,
+    order: 4,
+    category: "ai",
+    highlight: { en: "24/26 top-1 RAG · 66 tests", id: "24/26 top-1 RAG · 66 tes" },
+    title: "MSP Ops Copilot",
+    meta: { en: "AI service desk", id: "Service desk AI" },
+    oneLiner: {
+      en: "AI-assisted application support desk over Odoo 19, an MCP server, and n8n: retrieves Indonesian SLA/access rules with Gemini embeddings, validates triage via Pydantic, and enforces safety guards.",
+      id: "Service desk dukungan aplikasi berbantuan AI di atas Odoo 19, server MCP, dan n8n: mengambil aturan SLA/akses berbahasa Indonesia lewat embedding Gemini, memvalidasi triase dengan Pydantic, dan menegakkan guard keamanan.",
+    },
+    stack: ["Python", "Odoo 19", "MCP", "Chroma", "n8n"],
+    badges: ["solo"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/msp-ops-copilot") }],
+      readme: gh("seppam/msp-ops-copilot#readme"),
+    },
+  },
+  {
+    slug: "skill-automation-job",
+    tier: 2,
+    order: 5,
+    category: "ai",
+    highlight: { en: "Zero-dep Python · Agent Skill", id: "Python tanpa dependensi · Skill Agen" },
+    title: "JobHunt",
+    meta: { en: "CLI + Agent Skill", id: "CLI + Skill Agen" },
+    oneLiner: {
+      en: "Standard-library Python CLI and AI agent skill that pulls remote jobs from 6 official APIs, flags scams and hidden prompt injections, scores fit in SQLite, and drafts honest CV edits.",
+      id: "CLI Python stdlib dan skill agen AI yang mengambil lowongan remote dari 6 API resmi, menandai penipuan serta prompt injection tersembunyi, menilai kecocokan di SQLite, dan menyusun draf penyesuaian CV secara jujur.",
+    },
+    stack: ["Python", "SQLite", "Agent Skill", "HTML"],
+    badges: ["solo"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/skill-automation-job") }],
+      readme: gh("seppam/skill-automation-job#readme"),
+    },
+  },
+  {
+    slug: "tani-pintar",
+    tier: 2,
+    order: 6,
+    category: "ai",
+    highlight: { en: "4-agent pipeline · ID/EN", id: "Pipeline 4 agen · ID/EN" },
+    title: "Tani Pintar",
+    meta: { en: "AI crop advisor", id: "Penasihat tanaman AI" },
+    oneLiner: {
+      en: "Multimodal crop-health advisor for smallholder farmers: 4 sequential agents combine leaf photo diagnosis, Open-Meteo microclimate data, Google Search grounding, and strict chemical safety checks.",
+      id: "Penasihat kesehatan tanaman multimodal untuk petani kecil: 4 agen berurutan menggabungkan diagnosis foto daun, data mikroklimat Open-Meteo, Google Search grounding, dan pemeriksaan keamanan pestisida.",
+    },
+    stack: ["TypeScript", "Gemini", "Open-Meteo", "Search Grounding"],
+    badges: ["solo"],
+    links: {
+      repos: [{ label: REPO, url: gh("seppam/tani-pintar") }],
+      readme: gh("seppam/tani-pintar#readme"),
+    },
+  },
+  {
+    slug: "bekal-pt",
+    tier: 2,
+    order: 7,
+    category: "tools",
+    highlight: { en: "27 IK sims · 428 questions", id: "27 simulasi IK · 428 soal" },
+    title: "Bekal PT",
+    meta: { en: "Bilingual study app", id: "Aplikasi belajar dwibahasa" },
+    oneLiner: {
+      en: "Personal Trainer certification prep app (NASM, ACE, ACSM, NSCA, APKI) featuring 13 modules, 27 Remotion 2D inverse-kinematics movement simulations, 428 questions, and 81 Leitner flashcards.",
+      id: "Aplikasi persiapan sertifikasi Personal Trainer (NASM, ACE, ACSM, NSCA, APKI) dengan 13 modul, 27 simulasi gerakan kinematika 2D Remotion, 428 soal, dan 81 flashcard Leitner.",
+    },
+    stack: ["React", "TypeScript", "Vite", "Remotion"],
+    badges: ["solo", "browserDemo"],
+    links: {
+      demo: "https://bekal-pt.vercel.app",
+      repoNote: {
+        en: "Source repository is private; try the live bilingual study app in your browser.",
+        id: "Repositori sumber bersifat privat; coba aplikasi belajar dwibahasa langsung di browser.",
+      },
+    },
+  },
+  {
+    slug: "wms-distribution-center",
+    tier: 2,
+    order: 8,
+    category: "systems",
+    highlight: { en: "Browser demo · .NET 9", id: "Demo browser · .NET 9" },
     title: "WMS Distribution Center",
     meta: { en: "Portfolio case study", id: "Studi kasus portofolio" },
     oneLiner: {
@@ -383,7 +681,9 @@ export const projects: Project[] = [
   {
     slug: "b2b-order-management",
     tier: 2,
-    order: 2,
+    order: 9,
+    category: "systems",
+    highlight: { en: "Spring Boot · JWT", id: "Spring Boot · JWT" },
     title: "B2B Order Management",
     meta: { en: "Backend API", id: "API backend" },
     oneLiner: {
@@ -397,7 +697,9 @@ export const projects: Project[] = [
   {
     slug: "clipgen",
     tier: 2,
-    order: 3,
+    order: 10,
+    category: "tools",
+    highlight: { en: "Local-first · FFmpeg", id: "Local-first · FFmpeg" },
     title: "ClipGen",
     meta: { en: "Local-first tool", id: "Alat local-first" },
     oneLiner: {
@@ -423,7 +725,9 @@ export const projects: Project[] = [
   {
     slug: "medialert-network",
     tier: 2,
-    order: 4,
+    order: 11,
+    category: "systems",
+    highlight: { en: "Real-time · Socket.io", id: "Real-time · Socket.io" },
     title: "MediAlert Network",
     meta: { en: "Hackathon demo", id: "Demo hackathon" },
     oneLiner: {
@@ -449,7 +753,9 @@ export const projects: Project[] = [
   {
     slug: "legalkilat",
     tier: 2,
-    order: 5,
+    order: 12,
+    category: "ai",
+    highlight: { en: "RAG · Guardrails", id: "RAG · Guardrails" },
     title: "LegalKilat",
     meta: { en: "Hackathon prototype (participant)", id: "Prototipe hackathon (peserta)" },
     oneLiner: {

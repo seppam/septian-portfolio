@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 import { AxeBuilder } from "@axe-core/playwright";
 
 const base = process.env.BASE ?? "http://localhost:3000";
-const pages = ["/", "/work/ursset", "/work/gameforge", "/work/verihire", "/does-not-exist", "/id", "/id/work/ursset", "/id/work/gameforge", "/id/work/verihire", "/id/does-not-exist"];
+const pages = ["/", "/work/opspilot", "/work/simpang", "/work/ursset", "/work/gameforge", "/work/verihire", "/does-not-exist", "/id", "/id/work/opspilot", "/id/work/simpang", "/id/work/ursset", "/id/work/gameforge", "/id/work/verihire", "/id/does-not-exist"];
 const browser = await chromium.launch({ channel: process.env.CHROME_CHANNEL ?? "chrome" });
 let total = 0;
 for (const scheme of ["light", "dark"]) {

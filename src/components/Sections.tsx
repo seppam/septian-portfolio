@@ -5,9 +5,8 @@ import { about, approach, contact, credentials, credentialsMore, currently, hero
 import { langHref, ui, type Lang } from "@/data/i18n";
 import { byTier } from "@/data/projects";
 import { browserDemoState, demoState } from "@/lib/links";
-import { Badge } from "./Badges";
 import ProjectCard from "./ProjectCard";
-import { Shot } from "./Media";
+import ProjectsFilter from "./ProjectsFilter";
 
 type L = { lang: Lang };
 const internshipTitle: Record<Lang, string> = { en: "Career break", id: "Jeda karier" };
@@ -86,7 +85,7 @@ export function ProofStrip({ lang }: L) {
 }
 
 export function Work({ lang }: L) {
-  const [a, b, c, d] = byTier(1);
+  const items = byTier(1);
   const s = ui.sections;
   return (
     <section id="work" className="wrap section" aria-labelledby="work-h">
@@ -94,10 +93,9 @@ export function Work({ lang }: L) {
       <h2 id="work-h" className="h2">{s.workTitle[lang]}</h2>
       <p className="mt-3 max-w-[60ch] muted">{s.workIntro[lang]}</p>
       <div className="mt-10 grid gap-6 md:grid-cols-2">
-        <ProjectCard p={a} lang={lang} variant="featured" />
-        <ProjectCard p={b} lang={lang} variant="featured" />
-        <ProjectCard p={c} lang={lang} variant="half" />
-        <ProjectCard p={d} lang={lang} variant="half" />
+        {items.map((p) => (
+          <ProjectCard key={p.slug} p={p} lang={lang} variant={p.featured ? "featured" : "half"} />
+        ))}
       </div>
     </section>
   );
@@ -107,7 +105,8 @@ export function Engineering({ lang }: L) {
   const t2 = byTier(2);
   const t3 = byTier(3);
   const s = ui.sections;
-  const nt = ui.newTab[lang];
+  const browserDemoOk = Object.fromEntries(t2.map((p) => [p.slug, browserDemoState(p) === "ok"]));
+  const t3DemoState = Object.fromEntries(t3.map((p) => [p.slug, demoState(p)]));
   return (
     <section id="projects" className="wrap section pt-0 md:pt-0" aria-labelledby="eng-h">
       <Eyebrow n="02" label={s.engEyebrow[lang]} />
@@ -115,71 +114,7 @@ export function Engineering({ lang }: L) {
         <h2 id="eng-h" className="h2">{s.engTitle[lang]}</h2>
         <p className="small muted">{s.engNote[lang]}</p>
       </div>
-      <ul className="mt-8 divide-y divide-[var(--border)] border-y hair">
-        {t2.map((p) => (
-          <li key={p.slug} className="grid gap-3 py-6 md:grid-cols-[1.1fr_2fr_auto_224px] md:items-start md:gap-8">
-            <div className="flex flex-wrap items-center gap-2">
-              <h3 className="h3">{p.title}</h3>
-              {browserDemoState(p) === "ok" && <Badge>{ui.badge.browserDemo[lang]}</Badge>}
-            </div>
-            <div className="flex flex-col gap-3">
-              <p className="small">{p.oneLiner[lang]}</p>
-              <ul className="flex flex-wrap gap-2" aria-label={s.stack[lang]}>{p.stack.map((x) => <li key={x} className="chip">{x}</li>)}</ul>
-            </div>
-            <div className="flex flex-wrap gap-2">
-              {browserDemoState(p) === "ok" && p.links.demo && (
-                <a className="btn btn-primary btn-sm" href={p.links.demo} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} ${ui.buttons.tryDemo[lang].toLowerCase()} (${nt})`}>{ui.buttons.tryDemo[lang]} <ArrowUpRight size={16} aria-hidden /></a>
-              )}
-              {p.links.repos?.map((r) => (
-                <a key={r.url} className="btn btn-secondary btn-sm" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} ${r.label[lang].toLowerCase()} GitHub (${nt})`}>{r.label[lang]} <ArrowUpRight size={16} aria-hidden /></a>
-              ))}
-              {p.links.readme && (
-                <a className="btn btn-secondary btn-sm" href={p.links.readme} target="_blank" rel="noopener noreferrer" aria-label={`README ${p.title} (${nt})`}>{ui.buttons.readme[lang]} <ArrowUpRight size={16} aria-hidden /></a>
-              )}
-            </div>
-            {p.images?.[0] ? (
-              <div className="frame order-first w-full max-w-[220px] md:order-none md:max-w-none">
-                <Shot img={p.images[0]} lang={lang} sizes="(min-width: 768px) 224px, 360px" />
-              </div>
-            ) : (
-              <div className="hidden md:block" aria-hidden />
-            )}
-          </li>
-        ))}
-      </ul>
-      <details className="mt-8 rounded-2xl border hair bg-[var(--surface)] p-4 md:p-6">
-        <summary className="h3 flex min-h-11 cursor-pointer items-center">{s.earlier[lang]} ({t3.length})</summary>
-        <ul className="mt-4 divide-y divide-[var(--border)]">
-          {t3.map((p) => {
-            const demo = demoState(p);
-            return (
-              <li key={p.slug} className="flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between md:gap-6">
-                {p.images?.[0] && (
-                  <div className={`frame w-full max-w-[160px] shrink-0 md:order-first ${p.images[0].kind === "mobile" ? "frame-phone max-w-[72px] md:max-w-[72px]" : "md:max-w-[144px]"}`}>
-                    <Shot img={p.images[0]} lang={lang} sizes="144px" />
-                  </div>
-                )}
-                <div className="md:mr-auto">
-                  <p className="font-semibold">
-                    {p.title} <span className="mono muted ml-1 block md:inline">{p.meta[lang]}</span>
-                  </p>
-                  <p className="small muted">{p.oneLiner[lang]}</p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2">
-                  {demo === "offline" && <Badge kind="warn">{ui.badge.offline[lang]}</Badge>}
-                  {p.badges.includes("prototype") && <Badge kind="warn">{ui.badge.prototype[lang]}</Badge>}
-                  {demo === "ok" && (
-                    <a className="btn btn-secondary btn-sm" href={p.links.live} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} ${ui.buttons.openDemo[lang].toLowerCase()} (${nt})`}>{ui.buttons.openDemo[lang]} <ArrowUpRight size={16} aria-hidden /></a>
-                  )}
-                  {p.links.repos?.map((r) => (
-                    <a key={r.url} className="btn btn-secondary btn-sm" href={r.url} target="_blank" rel="noopener noreferrer" aria-label={`${p.title} ${r.label[lang].toLowerCase()} GitHub (${nt})`}>{r.label[lang]} <ArrowUpRight size={16} aria-hidden /></a>
-                  ))}
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      </details>
+      <ProjectsFilter lang={lang} t2={t2} t3={t3} browserDemoOk={browserDemoOk} t3DemoState={t3DemoState} />
     </section>
   );
 }
