@@ -37,6 +37,23 @@ export default function Nav({ lang, alt }: { lang: Lang; alt: string }) {
     window.localStorage.setItem("theme", next);
   };
 
+  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+    const hashIdx = href.indexOf("#");
+    if (hashIdx !== -1) {
+      const id = href.slice(hashIdx + 1);
+      const target = document.getElementById(id);
+      if (target) {
+        e.preventDefault();
+        setOpen(false);
+        window.history.pushState(null, "", `#${id}`);
+        const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        target.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
+        return;
+      }
+    }
+    setOpen(false);
+  };
+
   useEffect(() => {
     if (!open) return;
     const root = sheet.current!;
@@ -66,7 +83,7 @@ export default function Nav({ lang, alt }: { lang: Lang; alt: string }) {
         </Link>
         <nav aria-label={ui.nav.primary[lang]} className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <Link key={l.href} href={l.href} className="flex min-h-11 items-center rounded-lg px-3 text-[15px] hover:text-[var(--accent)]">
+            <Link key={l.href} href={l.href} onClick={(e) => handleNavClick(e, l.href)} className="flex min-h-11 items-center rounded-lg px-3 text-[15px] hover:text-[var(--accent)]">
               {l.label}
             </Link>
           ))}
@@ -104,7 +121,7 @@ export default function Nav({ lang, alt }: { lang: Lang; alt: string }) {
         <div id="menu-sheet" ref={sheet} className="border-t hair bg-[var(--bg)] md:hidden">
           <nav aria-label={ui.nav.mobile[lang]} className="wrap flex flex-col py-2">
             {links.map((l) => (
-              <Link key={l.href} href={l.href} onClick={() => setOpen(false)} className="flex min-h-12 items-center border-b hair text-lg last:border-b-0">
+              <Link key={l.href} href={l.href} onClick={(e) => handleNavClick(e, l.href)} className="flex min-h-12 items-center border-b hair text-lg last:border-b-0">
                 {l.label}
               </Link>
             ))}
