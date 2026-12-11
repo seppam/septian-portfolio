@@ -2,7 +2,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/CaseStudy";
 import Nav from "@/components/Nav";
-import { About, Approach, Contact, Credentials, Engineering, Footer, Hero, ProofStrip, Timeline, Work } from "@/components/Sections";
+import { About, Contact, Credentials, Footer, Hero, Projects, ProofStrip } from "@/components/Sections";
 import { caseStudies } from "@/data/case-studies";
 import { langHref, other, ui, type Lang } from "@/data/i18n";
 import { contact } from "@/data/profile";
@@ -31,12 +31,9 @@ export function HomePage({ lang }: { lang: Lang }) {
       <main id="main">
         <Hero lang={lang} />
         <ProofStrip lang={lang} />
-        <Work lang={lang} />
-        <Engineering lang={lang} />
-        <Approach lang={lang} />
+        <Projects lang={lang} />
         <About lang={lang} />
         <Credentials lang={lang} />
-        <Timeline lang={lang} />
         <Contact lang={lang} />
       </main>
       <Footer lang={lang} />

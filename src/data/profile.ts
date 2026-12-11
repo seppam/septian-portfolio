@@ -37,14 +37,14 @@ export const hero: Loc<{ h1: string; sublineLong: string; sublineShort: string }
 
 export const proof: Loc<{ value: string; caption: string; href: string }[]> = {
   en: [
-    { value: "3 years", caption: "Enterprise IT at Astra Graphia IT, 2018 to 2021", href: "#timeline" },
-    { value: "6 flagships", caption: "2026 AI systems, Web3 & full-stack builds", href: "#work" },
+    { value: "3 years", caption: "Enterprise IT at Astra Graphia IT, 2018 to 2021", href: "#about-timeline" },
+    { value: "6 flagships", caption: "2026 AI systems, Web3 & full-stack builds", href: "#projects" },
     { value: "12 projects", caption: "Documented engineering repos & browser demos", href: "#projects" },
     { value: "10 certificates", caption: "Including AWS re/Start, Cisco Cybersecurity, KADA Phase 3", href: "#credentials" },
   ],
   id: [
-    { value: "3 tahun", caption: "IT enterprise di Astra Graphia IT, 2018 sampai 2021", href: "#timeline" },
-    { value: "6 karya utama", caption: "Sistem AI, Web3 & produk full-stack 2026", href: "#work" },
+    { value: "3 tahun", caption: "IT enterprise di Astra Graphia IT, 2018 sampai 2021", href: "#about-timeline" },
+    { value: "6 karya utama", caption: "Sistem AI, Web3 & produk full-stack 2026", href: "#projects" },
     { value: "12 proyek", caption: "Repo engineering terdokumentasi & demo browser", href: "#projects" },
     { value: "10 sertifikat", caption: "Termasuk AWS re/Start, Cisco Cybersecurity, KADA Phase 3", href: "#credentials" },
   ],

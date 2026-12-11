@@ -10,6 +10,7 @@ import type { Loc } from "./i18n";
 
 export type Badge = "solo" | "team" | "participant" | "prototype" | "notlive" | "pm" | "browserDemo";
 export type ProjectCategory = "ai" | "systems" | "tools";
+export type ProjectPlatform = "web" | "ai" | "cli" | "desktop" | "github";
 
 export type ProjectImage = {
   src: string;
@@ -34,6 +35,10 @@ export type Project = {
   order: number;
   featured?: boolean;
   category?: ProjectCategory;
+  platforms?: ProjectPlatform[];
+  isHackathon?: boolean;
+  accentColor?: string;
+  icon?: string;
   highlight?: Loc<string>;
   title: string;
   meta: Loc<string>;
@@ -68,6 +73,10 @@ export const projects: Project[] = [
     tier: 1,
     order: 1,
     featured: true,
+    category: "ai",
+    platforms: ["ai", "cli", "github"],
+    accentColor: "#0f6b4f",
+    icon: "activity",
     title: "OpsPilot",
     meta: { en: "Solo · Systems & AI · Nov 2026", id: "Solo · Sistem & AI · Nov 2026" },
     oneLiner: {
@@ -148,6 +157,10 @@ export const projects: Project[] = [
     tier: 1,
     order: 2,
     featured: true,
+    category: "ai",
+    platforms: ["ai", "web", "github"],
+    accentColor: "#0d9488",
+    icon: "git-fork",
     title: "Simpang",
     meta: { en: "Solo · AI Infrastructure · Oct–Nov 2026", id: "Solo · Infrastruktur AI · Okt–Nov 2026" },
     oneLiner: {
@@ -184,6 +197,11 @@ export const projects: Project[] = [
     tier: 1,
     order: 3,
     featured: true,
+    category: "systems",
+    platforms: ["web", "github"],
+    isHackathon: true,
+    accentColor: "#2563eb",
+    icon: "building",
     title: "URSSET",
     meta: { en: "Hackathon · Solo · Oct 2026", id: "Hackathon · Solo · Okt 2026" },
     oneLiner: {
@@ -289,6 +307,10 @@ export const projects: Project[] = [
     tier: 1,
     order: 4,
     featured: true,
+    category: "ai",
+    platforms: ["web", "ai", "github"],
+    accentColor: "#7c3aed",
+    icon: "gamepad",
     title: "GameForge AI",
     meta: { en: "Team of 4 · Remote · Sep 2026", id: "Tim berempat · Remote · Sep 2026" },
     oneLiner: {
@@ -398,6 +420,11 @@ export const projects: Project[] = [
     tier: 1,
     order: 5,
     featured: false,
+    category: "ai",
+    platforms: ["web", "ai", "github"],
+    isHackathon: true,
+    accentColor: "#0284c7",
+    icon: "trending-up",
     title: "Sectors AI Advisor",
     meta: { en: "Hackathon · Solo · Oct 2026", id: "Hackathon · Solo · Okt 2026" },
     oneLiner: {
@@ -447,6 +474,10 @@ export const projects: Project[] = [
     tier: 1,
     order: 6,
     featured: false,
+    category: "ai",
+    platforms: ["web", "ai", "github"],
+    accentColor: "#4f46e5",
+    icon: "shield-check",
     title: "VeriHire",
     meta: { en: "KADA Phase 3 · Team of 5 · Feb to Apr 2026", id: "KADA Phase 3 · Tim berlima · Feb sampai Apr 2026" },
     oneLiner: {
@@ -483,6 +514,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 1,
     category: "ai",
+    platforms: ["web", "ai", "github"],
+    accentColor: "#d97706",
+    icon: "file-text",
     highlight: { en: "92.5% SKU · 0 unflagged errors", id: "92,5% SKU · 0 error tanpa peringatan" },
     title: "PO Agent",
     meta: { en: "Forward-deployed AI", id: "AI forward-deployed" },
@@ -514,6 +548,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 2,
     category: "systems",
+    platforms: ["web", "cli", "github"],
+    accentColor: "#059669",
+    icon: "flask",
     highlight: { en: "78 tests · 87% coverage", id: "78 tes · 87% cakupan" },
     title: "Struk Kilat",
     meta: { en: "SDET & test pyramid", id: "SDET & piramida tes" },
@@ -545,6 +582,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 3,
     category: "tools",
+    platforms: ["desktop", "github"],
+    accentColor: "#334155",
+    icon: "monitor",
     highlight: { en: "2560×1600 · 60fps · Swift", id: "2560×1600 · 60fps · Swift" },
     title: "TabDisplay",
     meta: { en: "macOS menu bar app", id: "Aplikasi menu bar macOS" },
@@ -576,6 +616,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 4,
     category: "ai",
+    platforms: ["ai", "cli", "github"],
+    accentColor: "#6366f1",
+    icon: "headset",
     highlight: { en: "24/26 top-1 RAG · 66 tests", id: "24/26 top-1 RAG · 66 tes" },
     title: "MSP Ops Copilot",
     meta: { en: "AI service desk", id: "Service desk AI" },
@@ -595,6 +638,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 5,
     category: "ai",
+    platforms: ["cli", "ai", "github"],
+    accentColor: "#0f766e",
+    icon: "briefcase",
     highlight: { en: "Zero-dep Python · Agent Skill", id: "Python tanpa dependensi · Skill Agen" },
     title: "JobHunt",
     meta: { en: "CLI + Agent Skill", id: "CLI + Skill Agen" },
@@ -614,6 +660,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 6,
     category: "ai",
+    platforms: ["web", "ai", "github"],
+    accentColor: "#16a34a",
+    icon: "sprout",
     highlight: { en: "4-agent pipeline · ID/EN", id: "Pipeline 4 agen · ID/EN" },
     title: "Tani Pintar",
     meta: { en: "AI crop advisor", id: "Penasihat tanaman AI" },
@@ -633,6 +682,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 7,
     category: "tools",
+    platforms: ["web"],
+    accentColor: "#ea580c",
+    icon: "dumbbell",
     highlight: { en: "27 IK sims · 428 questions", id: "27 simulasi IK · 428 soal" },
     title: "Bekal PT",
     meta: { en: "Bilingual study app", id: "Aplikasi belajar dwibahasa" },
@@ -655,6 +707,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 8,
     category: "systems",
+    platforms: ["web", "github"],
+    accentColor: "#1d4ed8",
+    icon: "warehouse",
     highlight: { en: "Browser demo · .NET 9", id: "Demo browser · .NET 9" },
     title: "WMS Distribution Center",
     meta: { en: "Portfolio case study", id: "Studi kasus portofolio" },
@@ -683,6 +738,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 9,
     category: "systems",
+    platforms: ["cli", "github"],
+    accentColor: "#b45309",
+    icon: "server",
     highlight: { en: "Spring Boot · JWT", id: "Spring Boot · JWT" },
     title: "B2B Order Management",
     meta: { en: "Backend API", id: "API backend" },
@@ -699,6 +757,9 @@ export const projects: Project[] = [
     tier: 2,
     order: 10,
     category: "tools",
+    platforms: ["desktop", "web", "github"],
+    accentColor: "#db2777",
+    icon: "scissors",
     highlight: { en: "Local-first · FFmpeg", id: "Local-first · FFmpeg" },
     title: "ClipGen",
     meta: { en: "Local-first tool", id: "Alat local-first" },
@@ -727,6 +788,10 @@ export const projects: Project[] = [
     tier: 2,
     order: 11,
     category: "systems",
+    platforms: ["web", "github"],
+    isHackathon: true,
+    accentColor: "#dc2626",
+    icon: "heart-pulse",
     highlight: { en: "Real-time · Socket.io", id: "Real-time · Socket.io" },
     title: "MediAlert Network",
     meta: { en: "Hackathon demo", id: "Demo hackathon" },
@@ -755,6 +820,10 @@ export const projects: Project[] = [
     tier: 2,
     order: 12,
     category: "ai",
+    platforms: ["web", "ai", "github"],
+    isHackathon: true,
+    accentColor: "#0369a1",
+    icon: "scale",
     highlight: { en: "RAG · Guardrails", id: "RAG · Guardrails" },
     title: "LegalKilat",
     meta: { en: "Hackathon prototype (participant)", id: "Prototipe hackathon (peserta)" },
@@ -784,6 +853,10 @@ export const projects: Project[] = [
     slug: "stellarnest",
     tier: 3,
     order: 1,
+    platforms: ["web", "github"],
+    isHackathon: true,
+    accentColor: "#0ea5e9",
+    icon: "globe",
     title: "StellarNest",
     meta: {
       en: "Prototype, not submitted · APAC Stellar Hackathon, Jul 2026",
@@ -813,6 +886,9 @@ export const projects: Project[] = [
     slug: "executive-ledger",
     tier: 3,
     order: 2,
+    platforms: ["web", "ai", "github"],
+    accentColor: "#475569",
+    icon: "wallet",
     title: "Executive Ledger",
     meta: { en: "Expense tracker", id: "Pencatat pengeluaran" },
     oneLiner: {
@@ -827,6 +903,10 @@ export const projects: Project[] = [
     slug: "motocare-astrapay",
     tier: 3,
     order: 3,
+    platforms: ["web", "github"],
+    isHackathon: true,
+    accentColor: "#0284c7",
+    icon: "wrench",
     title: "MotoCare AstraPay",
     meta: { en: "AstraPay Hackathon prototype", id: "Prototipe AstraPay Hackathon" },
     oneLiner: {
@@ -841,6 +921,10 @@ export const projects: Project[] = [
     slug: "pos-astrapay",
     tier: 3,
     order: 4,
+    platforms: ["web", "github"],
+    isHackathon: true,
+    accentColor: "#2563eb",
+    icon: "store",
     title: "POS AstraPay (Mitra Pintar)",
     meta: { en: "AstraPay Hackathon prototype", id: "Prototipe AstraPay Hackathon" },
     oneLiner: {
@@ -867,6 +951,9 @@ export const projects: Project[] = [
     slug: "job-personal-assistant",
     tier: 3,
     order: 5,
+    platforms: ["web", "ai", "github"],
+    accentColor: "#6d28d9",
+    icon: "sparkles",
     title: "Job Personal Assistant",
     meta: { en: "Built on VeriHire", id: "Dibangun di atas VeriHire" },
     oneLiner: {
@@ -893,6 +980,9 @@ export const projects: Project[] = [
     slug: "job-automation-studio",
     tier: 3,
     order: 6,
+    platforms: ["cli", "ai", "github"],
+    accentColor: "#4b5563",
+    icon: "terminal",
     title: "Job Automation Studio",
     meta: { en: "No-code generator", id: "Generator tanpa kode" },
     oneLiner: {
@@ -907,6 +997,9 @@ export const projects: Project[] = [
     slug: "bisa-fit",
     tier: 3,
     order: 7,
+    platforms: ["web", "ai", "github"],
+    accentColor: "#15803d",
+    icon: "dumbbell",
     title: "BisaFit.AI",
     meta: { en: "Fitness and nutrition assistant", id: "Asisten kebugaran dan nutrisi" },
     oneLiner: {

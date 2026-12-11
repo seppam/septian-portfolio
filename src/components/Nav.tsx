@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { contact } from "@/data/profile";
 import { langHref, other, ui, type Lang } from "@/data/i18n";
@@ -11,7 +11,6 @@ const LANG_NAME: Record<Lang, string> = { en: "English", id: "Bahasa Indonesia" 
 /** `alt` is the same page in the other language (a plain link, so it works without JavaScript). */
 export default function Nav({ lang, alt }: { lang: Lang; alt: string }) {
   const links = [
-    { href: langHref(lang, "/#work"), label: ui.nav.work[lang] },
     { href: langHref(lang, "/#projects"), label: ui.nav.projects[lang] },
     { href: langHref(lang, "/#about"), label: ui.nav.about[lang] },
     { href: langHref(lang, "/#credentials"), label: ui.nav.credentials[lang] },
@@ -21,6 +20,22 @@ export default function Nav({ lang, alt }: { lang: Lang; alt: string }) {
   const [open, setOpen] = useState(false);
   const sheet = useRef<HTMLDivElement>(null);
   const toggle = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    const saved = window.localStorage.getItem("theme");
+    if (saved === "dark" || saved === "light") {
+      document.documentElement.dataset.theme = saved;
+    }
+  }, []);
+
+  const toggleTheme = () => {
+    const sysDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+    const cur = document.documentElement.dataset.theme;
+    const isDark = cur === "dark" ? true : cur === "light" ? false : sysDark;
+    const next = isDark ? "light" : "dark";
+    document.documentElement.dataset.theme = next;
+    window.localStorage.setItem("theme", next);
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -57,6 +72,16 @@ export default function Nav({ lang, alt }: { lang: Lang; alt: string }) {
           ))}
         </nav>
         <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={ui.nav.toggleTheme[lang]}
+            title={ui.nav.toggleTheme[lang]}
+            className="flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border-strong)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+          >
+            <Sun size={18} aria-hidden className="theme-icon-sun" />
+            <Moon size={18} aria-hidden className="theme-icon-moon" />
+          </button>
           <div role="group" aria-label={ui.nav.language[lang]} className="flex items-center rounded-lg border border-[var(--border-strong)] text-sm font-semibold">
             <span lang={lang} aria-current="true" className="flex h-11 min-w-11 items-center justify-center rounded-[7px] bg-[var(--accent)] px-2 text-[var(--on-accent)]">{lang.toUpperCase()}</span>
             <a href={alt} hrefLang={o} lang={o} aria-label={LANG_NAME[o]} className="flex h-11 min-w-11 items-center justify-center px-2 hover:text-[var(--accent)]">{o.toUpperCase()}</a>

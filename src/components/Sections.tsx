@@ -3,10 +3,9 @@ import Link from "next/link";
 import { ArrowUpRight, ChevronDown, Mail } from "lucide-react";
 import { about, approach, contact, credentials, credentialsMore, currently, hero, internshipCert, openLine, proof, timeline } from "@/data/profile";
 import { langHref, ui, type Lang } from "@/data/i18n";
-import { byTier } from "@/data/projects";
-import { browserDemoState, demoState } from "@/lib/links";
-import ProjectCard from "./ProjectCard";
-import ProjectsFilter from "./ProjectsFilter";
+import { projects } from "@/data/projects";
+import { browserDemoState, demoState, liveState } from "@/lib/links";
+import ProjectsDirectory from "./ProjectsDirectory";
 
 type L = { lang: Lang };
 const internshipTitle: Record<Lang, string> = { en: "Career break", id: "Jeda karier" };
@@ -39,7 +38,7 @@ export function Hero({ lang }: L) {
             <span className="hidden md:inline">{h.sublineLong}</span>
           </p>
           <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-            <a href="#work" className="btn btn-primary">{ui.hero.viewWork[lang]}</a>
+            <a href="#projects" className="btn btn-primary">{ui.hero.viewWork[lang]}</a>
             <a href={`mailto:${contact.email}`} className="btn btn-secondary"><Mail size={18} aria-hidden /> {ui.hero.email[lang]}</a>
           </div>
           <p className="small mt-5 flex flex-wrap gap-x-5 gap-y-1">
@@ -84,57 +83,23 @@ export function ProofStrip({ lang }: L) {
   );
 }
 
-export function Work({ lang }: L) {
-  const items = byTier(1);
+export function Projects({ lang }: L) {
   const s = ui.sections;
+  const liveMap = Object.fromEntries(projects.map((p) => [p.slug, liveState(p)]));
+  const browserDemoMap = Object.fromEntries(projects.map((p) => [p.slug, browserDemoState(p) === "ok"]));
+  const t3DemoMap = Object.fromEntries(projects.map((p) => [p.slug, demoState(p)]));
   return (
-    <section id="work" className="wrap section" aria-labelledby="work-h">
-      <Eyebrow n="01" label={s.workEyebrow[lang]} />
-      <h2 id="work-h" className="h2">{s.workTitle[lang]}</h2>
-      <p className="mt-3 max-w-[60ch] muted">{s.workIntro[lang]}</p>
-      <div className="mt-10 grid gap-6 md:grid-cols-2">
-        {items.map((p) => (
-          <ProjectCard key={p.slug} p={p} lang={lang} variant={p.featured ? "featured" : "half"} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function Engineering({ lang }: L) {
-  const t2 = byTier(2);
-  const t3 = byTier(3);
-  const s = ui.sections;
-  const browserDemoOk = Object.fromEntries(t2.map((p) => [p.slug, browserDemoState(p) === "ok"]));
-  const t3DemoState = Object.fromEntries(t3.map((p) => [p.slug, demoState(p)]));
-  return (
-    <section id="projects" className="wrap section pt-0 md:pt-0" aria-labelledby="eng-h">
-      <Eyebrow n="02" label={s.engEyebrow[lang]} />
-      <div className="flex flex-wrap items-end justify-between gap-2">
-        <h2 id="eng-h" className="h2">{s.engTitle[lang]}</h2>
-        <p className="small muted">{s.engNote[lang]}</p>
-      </div>
-      <ProjectsFilter lang={lang} t2={t2} t3={t3} browserDemoOk={browserDemoOk} t3DemoState={t3DemoState} />
-    </section>
-  );
-}
-
-export function Approach({ lang }: L) {
-  const s = ui.sections;
-  return (
-    <section id="approach" className="wrap section pt-0 md:pt-0" aria-labelledby="ap-h">
-      <Eyebrow n="03" label={s.apEyebrow[lang]} />
-      <h2 id="ap-h" className="h2">{s.apTitle[lang]}</h2>
-      <div className="mt-8 grid gap-6 md:grid-cols-2">
-        {approach[lang].map((a) => (
-          <div key={a.n} className="flex flex-col gap-3 border-t hair pt-6">
-            <p className="mono muted">{a.n}</p>
-            <h3 className="h3">{a.title}</h3>
-            <p className="muted">{a.text}</p>
-            <ul className="flex flex-wrap gap-2">{a.chips.map((c) => <li key={c} className="chip">{c}</li>)}</ul>
-          </div>
-        ))}
-      </div>
+    <section id="projects" className="wrap section" aria-labelledby="proj-h">
+      <Eyebrow n="01" label={s.projectsEyebrow[lang]} />
+      <h2 id="proj-h" className="h2">{s.projectsTitle[lang]}</h2>
+      <p className="mt-3 max-w-[62ch] muted">{s.projectsIntro[lang]}</p>
+      <ProjectsDirectory
+        lang={lang}
+        projects={projects}
+        liveMap={liveMap}
+        browserDemoMap={browserDemoMap}
+        t3DemoMap={t3DemoMap}
+      />
     </section>
   );
 }
@@ -143,8 +108,9 @@ export function About({ lang }: L) {
   const s = ui.sections;
   return (
     <section id="about" className="wrap section pt-0 md:pt-0" aria-labelledby="ab-h">
-      <Eyebrow n="04" label={s.abEyebrow[lang]} />
+      <Eyebrow n="02" label={s.abEyebrow[lang]} />
       <h2 id="ab-h" className="h2">{s.abTitle[lang]}</h2>
+
       <div className="mt-8 grid gap-10 md:grid-cols-[7fr_5fr]">
         <div className="flex max-w-[68ch] flex-col gap-5">
           {about[lang].map((t) => <p key={t}>{t}</p>)}
@@ -158,6 +124,41 @@ export function About({ lang }: L) {
           ))}
         </dl>
       </div>
+
+      <div id="about-approach" className="mt-14">
+        <h3 className="h3">{s.apTitle[lang]}</h3>
+        <div className="mt-6 grid gap-6 md:grid-cols-2">
+          {approach[lang].map((a) => (
+            <div key={a.n} className="flex flex-col gap-3 border-t hair pt-6">
+              <p className="mono muted">{a.n}</p>
+              <h4 className="text-[18px] font-semibold">{a.title}</h4>
+              <p className="muted">{a.text}</p>
+              <ul className="flex flex-wrap gap-2">{a.chips.map((c) => <li key={c} className="chip">{c}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div id="about-timeline" className="mt-14">
+        <h3 className="h3">{s.tlTitle[lang]}</h3>
+        <ol className="mt-6 border-l hair md:border-l-0">
+          {timeline[lang].map((t) => (
+            <li key={t.title} className="relative grid gap-1 border-[var(--border)] py-4 pl-5 md:grid-cols-[220px_1fr] md:gap-8 md:border-t md:pl-0">
+              <span className="absolute -left-[5px] top-6 h-[9px] w-[9px] rounded-full bg-[var(--accent)] md:hidden" aria-hidden />
+              <p className="mono muted md:pt-1">{t.date}</p>
+              <div>
+                <h4 className="font-semibold">{t.title}</h4>
+                <p className="small muted">{t.text}</p>
+                {t.title.startsWith(internshipTitle[lang]) && (
+                  <a className="tlink small mt-1 inline-flex min-h-11 items-center gap-1 md:min-h-6" href={internshipCert.href} target="_blank" rel="noopener noreferrer" aria-label={`${internshipCert.label[lang]}: Bank Sampah Digital (${ui.newTab[lang]})`}>
+                    {internshipCert.label[lang]} <ArrowUpRight size={14} aria-hidden />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }
@@ -167,7 +168,7 @@ export function Credentials({ lang }: L) {
   const nt = ui.newTab[lang];
   return (
     <section id="credentials" className="wrap section pt-0 md:pt-0" aria-labelledby="cr-h">
-      <Eyebrow n="05" label={s.crEyebrow[lang]} />
+      <Eyebrow n="03" label={s.crEyebrow[lang]} />
       <h2 id="cr-h" className="h2">{s.crTitle[lang]}</h2>
       <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {credentials.map((c) => (
@@ -212,40 +213,13 @@ export function Credentials({ lang }: L) {
   );
 }
 
-export function Timeline({ lang }: L) {
-  const s = ui.sections;
-  return (
-    <section id="timeline" className="wrap section pt-0 md:pt-0" aria-labelledby="tl-h">
-      <Eyebrow n="06" label={s.tlEyebrow[lang]} />
-      <h2 id="tl-h" className="h2">{s.tlTitle[lang]}</h2>
-      <ol className="mt-8 border-l hair md:border-l-0">
-        {timeline[lang].map((t) => (
-          <li key={t.title} className="relative grid gap-1 border-[var(--border)] py-4 pl-5 md:grid-cols-[220px_1fr] md:gap-8 md:border-t md:pl-0">
-            <span className="absolute -left-[5px] top-6 h-[9px] w-[9px] rounded-full bg-[var(--accent)] md:hidden" aria-hidden />
-            <p className="mono muted md:pt-1">{t.date}</p>
-            <div>
-              <h3 className="font-semibold">{t.title}</h3>
-              <p className="small muted">{t.text}</p>
-              {t.title.startsWith(internshipTitle[lang]) && (
-                <a className="tlink small mt-1 inline-flex min-h-11 items-center gap-1 md:min-h-6" href={internshipCert.href} target="_blank" rel="noopener noreferrer" aria-label={`${internshipCert.label[lang]}: Bank Sampah Digital (${ui.newTab[lang]})`}>
-                  {internshipCert.label[lang]} <ArrowUpRight size={14} aria-hidden />
-                </a>
-              )}
-            </div>
-          </li>
-        ))}
-      </ol>
-    </section>
-  );
-}
-
 export function Contact({ lang }: L) {
   const b = "btn btn-secondary w-full sm:w-auto";
   const s = ui.sections;
   return (
     <section id="contact" className="wrap section pt-0 md:pt-0" aria-labelledby="co-h">
       <div className="rounded-2xl border hair bg-[var(--surface)] p-6 md:p-12">
-        <Eyebrow n="07" label={s.coEyebrow[lang]} />
+        <Eyebrow n="04" label={s.coEyebrow[lang]} />
         <h2 id="co-h" className="h2">{s.coTitle[lang]}</h2>
         <p className="mt-3 max-w-[60ch] muted">{openLine[lang]}</p>
         <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

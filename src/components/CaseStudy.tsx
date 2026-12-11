@@ -32,7 +32,7 @@ export default function CaseStudy({ p, cs, next, lang }: { p: Project; cs: CS; n
   return (
     <main id="main" className="pb-24 md:pb-0">
       <div className="wrap pt-6 md:pt-10">
-        <Link href={langHref(lang, "/#work")} className="tlink small inline-flex min-h-11 items-center gap-1"><ArrowLeft size={16} aria-hidden /> {ui.buttons.allWork[lang]}</Link>
+        <Link href={langHref(lang, "/#projects")} className="tlink small inline-flex min-h-11 items-center gap-1"><ArrowLeft size={16} aria-hidden /> {ui.buttons.allWork[lang]}</Link>
         <div className="mt-2 flex flex-wrap items-start justify-between gap-3">
           <h1 className="text-[34px] leading-[1.08] md:text-[56px]">{p.title}</h1>
           <BadgeCluster p={p} lang={lang} />
