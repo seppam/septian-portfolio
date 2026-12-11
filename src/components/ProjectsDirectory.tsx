@@ -4,6 +4,8 @@ import Link from "next/link";
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import {
   Activity,
+  ArrowRight,
+  ArrowUpRight,
   Briefcase,
   Building2,
   ChevronDown,
@@ -31,9 +33,11 @@ import {
   Wallet,
   Warehouse,
   Wrench,
+  X,
 } from "lucide-react";
 import type { Project, ProjectPlatform } from "@/data/projects";
 import { langHref, ui, type Lang } from "@/data/i18n";
+import { Shot } from "./Media";
 
 type CategoryKey = "all" | "featured" | "ai" | "systems" | "hackathons" | "tools" | "experiments";
 
@@ -131,9 +135,11 @@ export default function ProjectsDirectory({
   const [expanded, setExpanded] = useState(false);
   const [catOpen, setCatOpen] = useState(false);
   const [platOpen, setPlatOpen] = useState(false);
+  const [selected, setSelected] = useState<Project | null>(null);
 
   const catWrapRef = useRef<HTMLDivElement>(null);
   const platWrapRef = useRef<HTMLDivElement>(null);
+  const closeModalBtnRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -144,6 +150,7 @@ export default function ProjectsDirectory({
       if (e.key === "Escape") {
         setCatOpen(false);
         setPlatOpen(false);
+        setSelected(null);
       }
     };
     document.addEventListener("mousedown", onDocClick);
@@ -153,6 +160,12 @@ export default function ProjectsDirectory({
       document.removeEventListener("keydown", onKey);
     };
   }, []);
+
+  useEffect(() => {
+    if (selected) {
+      closeModalBtnRef.current?.focus();
+    }
+  }, [selected]);
 
   const f = ui.filters;
   const nt = ui.newTab[lang];
@@ -288,14 +301,22 @@ export default function ProjectsDirectory({
             )}
           </div>
 
-          <p className="mt-0.5 line-clamp-2 text-[13.5px] leading-[1.45] text-[var(--muted)]">
+          <p className="mt-1 text-[13.5px] leading-[1.5] text-[var(--muted)]">
             {p.oneLiner[lang]}
           </p>
 
-          <div className="mt-2 flex flex-wrap items-center gap-1.5">
+          <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+            <button
+              type="button"
+              onClick={() => setSelected(p)}
+              className="app-chip app-chip-link"
+            >
+              {f.details[lang]}
+            </button>
             {p.caseStudy && (
               <Link
                 href={langHref(lang, `/work/${p.slug}`)}
+                scroll={true}
                 className="app-chip app-chip-link"
               >
                 {ui.buttons.caseStudy[lang]}
@@ -357,6 +378,7 @@ export default function ProjectsDirectory({
           ) : (
             <Link
               href={action.href}
+              scroll={true}
               className="app-open-btn"
               aria-label={`${f.open[lang]} ${p.title}`}
             >
@@ -562,6 +584,162 @@ export default function ProjectsDirectory({
               </button>
             </div>
           )}
+        </div>
+      )}
+
+      {selected && (
+        <div
+          className="app-modal-backdrop"
+          onClick={() => setSelected(null)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="proj-modal-title"
+            className="app-modal-panel"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start justify-between gap-4">
+              <div
+                className="flex items-start gap-3.5 min-w-0"
+                style={{ "--item-color": selected.accentColor ?? "#0f6b4f" } as CSSProperties}
+              >
+                <div
+                  className={`app-squircle ${selected.tier === 1 ? "app-squircle-featured" : ""}`}
+                  aria-hidden="true"
+                >
+                  <ProjectGlyph name={selected.icon} />
+                </div>
+                <div className="min-w-0">
+                  <p className="mono muted">{selected.meta[lang]}</p>
+                  <h3 id="proj-modal-title" className="h3 mt-0.5 text-[var(--text)]">
+                    {selected.title}
+                  </h3>
+                  {selected.highlight && (
+                    <span className="metric-pill mt-1.5">{selected.highlight[lang]}</span>
+                  )}
+                </div>
+              </div>
+              <button
+                ref={closeModalBtnRef}
+                type="button"
+                onClick={() => setSelected(null)}
+                aria-label={f.close[lang]}
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-strong)] text-[var(--text)] hover:border-[var(--accent)] hover:text-[var(--accent)]"
+              >
+                <X size={18} aria-hidden />
+              </button>
+            </div>
+
+            <p className="mt-4 text-[15.5px] leading-relaxed text-[var(--text)]">
+              {selected.oneLiner[lang]}
+            </p>
+
+            {selected.images?.[0] && (
+              <div className="frame mt-4 overflow-hidden">
+                <Shot
+                  img={selected.images[0]}
+                  lang={lang}
+                  sizes="(min-width: 640px) 580px, 92vw"
+                />
+              </div>
+            )}
+
+            {selected.bullets && (
+              <ul className="small mt-4 flex list-disc flex-col gap-2 pl-5 text-[var(--muted)]">
+                {selected.bullets[lang].map((b) => (
+                  <li key={b}>{b}</li>
+                ))}
+              </ul>
+            )}
+
+            {selected.stack.length > 0 && (
+              <ul className="mt-4 flex flex-wrap gap-2" aria-label={ui.sections.stack[lang]}>
+                {selected.stack.map((s) => (
+                  <li key={s} className="chip">{s}</li>
+                ))}
+              </ul>
+            )}
+
+            {selected.links.repoNote && (
+              <p className="small muted mt-3">{selected.links.repoNote[lang]}</p>
+            )}
+
+            <div className="mt-6 flex flex-wrap gap-2.5 border-t hair pt-4">
+              {liveMap[selected.slug] === "live" && selected.links.live && (
+                <a
+                  href={selected.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  {ui.buttons.live[lang]} <ArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              {browserDemoMap[selected.slug] && selected.links.demo && (
+                <a
+                  href={selected.links.demo}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-primary btn-sm"
+                >
+                  {ui.buttons.tryDemo[lang]} <ArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              {t3DemoMap[selected.slug] === "ok" && selected.links.live && (
+                <a
+                  href={selected.links.live}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  {ui.buttons.openDemo[lang]} <ArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              {selected.caseStudy && (
+                <Link
+                  href={langHref(lang, `/work/${selected.slug}`)}
+                  scroll={true}
+                  onClick={() => setSelected(null)}
+                  className="btn btn-primary btn-sm"
+                >
+                  {ui.buttons.caseStudy[lang]} <ArrowRight size={16} aria-hidden />
+                </Link>
+              )}
+              {selected.links.repos?.map((r) => (
+                <a
+                  key={r.url}
+                  href={r.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  {r.label[lang]} <ArrowUpRight size={16} aria-hidden />
+                </a>
+              ))}
+              {selected.links.readme && (
+                <a
+                  href={selected.links.readme}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  {ui.buttons.readme[lang]} <ArrowUpRight size={16} aria-hidden />
+                </a>
+              )}
+              {selected.links.videos?.map((v) => (
+                <a
+                  key={v.url}
+                  href={v.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn btn-secondary btn-sm"
+                >
+                  {v.label[lang]} <ArrowUpRight size={16} aria-hidden />
+                </a>
+              ))}
+            </div>
+          </div>
         </div>
       )}
     </div>

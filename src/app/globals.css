@@ -312,9 +312,9 @@ a.tlink:hover { color: var(--accent-hover); text-decoration: underline; }
 
 .app-card {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 14px;
-  padding: 14px 0;
+  padding: 16px 0;
   border-bottom: 1px solid var(--border);
   min-width: 0;
 }
@@ -381,6 +381,7 @@ a.tlink:hover { color: var(--accent-hover); text-decoration: underline; }
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+  margin-top: 2px;
   min-height: 36px;
   padding: 0 14px;
   border-radius: 999px;
@@ -411,4 +412,39 @@ a.tlink:hover { color: var(--accent-hover); text-decoration: underline; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .theme-icon-sun { display: block; }
   :root:not([data-theme="light"]) .theme-icon-moon { display: none; }
+}
+
+.app-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.56);
+  backdrop-filter: blur(4px);
+  padding: 12px;
+}
+@media (min-width: 640px) {
+  .app-modal-backdrop {
+    align-items: center;
+    padding: 24px;
+  }
+}
+
+.app-modal-panel {
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  overflow-y: auto;
+  border-radius: 18px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  padding: 20px;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+}
+@media (min-width: 640px) {
+  .app-modal-panel {
+    padding: 28px;
+  }
 }

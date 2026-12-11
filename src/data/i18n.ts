@@ -77,6 +77,8 @@ export const ui = {
     clearFilter: { en: "Clear filter", id: "Reset filter" },
     noMatches: { en: "No projects match this filter.", id: "Tidak ada proyek yang cocok dengan filter ini." },
     open: { en: "OPEN", id: "BUKA" },
+    details: { en: "Details", id: "Detail" },
+    close: { en: "Close", id: "Tutup" },
     video: { en: "Video", id: "Video" },
     platforms: {
       web: { en: "Web", id: "Web" },

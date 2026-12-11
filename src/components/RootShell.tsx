@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import { ui, type Lang } from "@/data/i18n";
 import { geistMono, geistSans } from "@/lib/fonts";
+import ScrollToTop from "./ScrollToTop";
 import "@/app/globals.css";
 
 /** The <html>/<body> wrapper. Each language has its own root layout so `lang` is correct in static HTML. */
@@ -15,6 +16,7 @@ export default function RootShell({ lang, children }: { lang: Lang; children: Re
           {ui.skip[lang]}
         </a>
         {children}
+        <ScrollToTop />
         <Analytics />
       </body>
     </html>
